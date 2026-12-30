@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+docker/certs/*
+!docker/certs/README.md
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# node
+node_modules/
+dist/
+coverage/
+client/.shots/
+client/test-results/
+client/playwright-report/
+
+# local
+.claude/settings.local.json
+.claude/.state/
+storage/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

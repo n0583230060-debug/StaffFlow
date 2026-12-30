@@ -1,0 +1,11 @@
+<!-- StaffPicker, בחירת עובדת
+     זה מבנה המסך מתוך ההדמיה: סדר, טקסטים, מחלקות עיצוב. לא קוד להעתקה.
+     sc-if = מוצג בתנאי, sc-for = חוזר לכל פריט, {{x}} = ערך. העיצוב: ../styles.css -->
+<sc-if value="{{ pk.on }}"><div class="ov" style="z-index: 9"><div class="dg" role="dialog" aria-modal="true" aria-label="{{ pk.t }}" style="max-width: 560px">
+<div class="r sb" style="flex-wrap: nowrap"><h1>{{ pk.t }}</h1><button class="b xx" type="button" aria-label="סגירה" title="סגירה" onClick="{{ pk.close }}"><icon name="x"/></button></div>
+<div class="r sb"><span class="m">{{ pk.sub }}</span><button class="b" onClick="{{ pk.flip }}">{{ pk.flipT }}</button></div>
+<label class="r" style="flex-wrap: nowrap; height: 46px; padding: 0 14px; border: 1px solid var(--l3); border-radius: 10px; color: var(--mut)"><icon name="search"/><input aria-label="חיפוש עובדת" placeholder="חיפוש עובדת" value="{{ pk.q }}" onChange="{{ pk.setQ }}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink)"></label>
+<div class="list" data-list tabindex="0" aria-label="רשימת העובדות" style="max-height: 330px"><sc-for list="{{ pk.rows }}" as="p"><div><button class="p" type="button" onClick="{{ p.pick }}" disabled="{{ p.off }}" aria-pressed="{{ p.on }}"><b>{{ p.n }}</b><span>{{ p.t }}<sc-if value="{{ p.on }}"><icon name="check"/></sc-if></span></button>
+<sc-if value="{{ p.ask }}"><div class="ask" role="alert"><icon name="warn"/><b>{{ p.ask }}</b><sc-if value="{{ p.day }}"><button class="b br" type="button" onClick="{{ p.yes }}">כן, סוכם איתה</button></sc-if></div></sc-if></div></sc-for><sc-if value="{{ pk.nil }}"><span class="m">לא נמצאה עובדת בשם הזה</span></sc-if></div>
+<div class="r ln" style="justify-content: flex-end"><button class="b bt" onClick="{{ pk.close }}">ביטול</button><button class="b bm" disabled="{{ pk.wait }}" onClick="{{ pk.ok }}">{{ pk.okT }}</button></div></div></div></sc-if>
+

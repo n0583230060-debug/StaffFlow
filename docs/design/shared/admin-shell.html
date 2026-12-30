@@ -1,0 +1,21 @@
+<!-- AdminShell: תפריט צד וסרגל עליון
+     זה מבנה המסך מתוך ההדמיה: סדר, טקסטים, מחלקות עיצוב. לא קוד להעתקה.
+     sc-if = מוצג בתנאי, sc-for = חוזר לכל פריט, {{x}} = ערך. העיצוב: ../styles.css -->
+<nav class="{{ sh.nav }}" aria-label="תפריט ראשי">
+<div class="brand"><span>רשת הגנים</span><button class="fold" title="{{ sh.foldT }}" aria-label="{{ sh.foldT }}" aria-expanded="{{ sh.navWide }}" onClick="{{ sh.tFold }}"><sc-if value="{{ sh.navWide }}"><icon name="fold"/></sc-if><sc-if value="{{ sh.navMin }}"><icon name="unfold"/></sc-if></button><button class="burger" aria-label="תפריט" aria-expanded="{{ sh.navOpen }}" onClick="{{ sh.tNav }}"><icon name="menu"/></button></div>
+<a href="Home.dc.html" data-t="דף הבית" aria-current="page"><icon name="home"/><span class="nl">דף הבית</span></a>
+<a href="Gardens.dc.html" data-t="גנים"><icon name="flower"/><span class="nl">גנים</span></a>
+<a href="Staff.dc.html" data-t="עובדות"><icon name="people"/><span class="nl">עובדות</span></a>
+<a href="Board.dc.html" data-t="לוח שיבוץ"><icon name="grid"/><span class="nl">לוח שיבוץ</span></a>
+<a href="Absences.dc.html" data-t="היעדרויות"><icon name="off"/><span class="nl">היעדרויות</span></a>
+<a href="Reports.dc.html" data-t="דוחות"><icon name="chart"/><span class="nl">דוחות</span></a>
+<a href="Settings.dc.html" data-t="הגדרות"><icon name="gear"/><span class="nl">הגדרות</span></a>
+<a href="Audit.dc.html" data-t="יומן שינויים"><icon name="clock"/><span class="nl">יומן שינויים</span></a>
+</nav>
+<div class="top">
+<div style="position: relative; flex: 0 1 320px"><label class="r" style="flex-wrap: nowrap; height: 44px; padding: 0 14px; border: 1px solid var(--l2); border-radius: 10px; color: var(--mut)"><icon name="search"/><input type="search" aria-label="חיפוש גן או עובדת" placeholder="חיפוש גן או עובדת" value="{{ sh.q }}" onChange="{{ sh.setQ }}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink)"></label>
+<sc-if value="{{ sh.hasQ }}"><div class="pop" style="right: 0; left: 0"><sc-for list="{{ sh.hits }}" as="h"><a class="b" href="{{ h.href }}">{{ h.n }}<span class="m">{{ h.t }}</span></a></sc-for><sc-if value="{{ sh.noHits }}"><span class="m" style="padding: 10px">לא נמצאו גן או עובדת בשם הזה</span></sc-if></div></sc-if></div>
+<a href="Messages.dc.html" class="r" style="margin-inline-start: auto; min-height: 44px; gap: 8px; color: var(--ink); text-decoration: none"><icon name="bell"/>הודעות<sc-if value="{{ sh.bell }}"><b style="min-width: 26px; box-sizing: border-box; padding: 2px 7px; border-radius: 13px; background: var(--acc); color: #FFFFFF; font-size: 14px; font-weight: 500; text-align: center">{{ sh.bell }}</b></sc-if></a>
+<div style="position: relative"><button class="b bt" style="color: var(--mut); font-weight: 400" aria-expanded="{{ sh.menu }}" onClick="{{ sh.tMenu }}">המנהל<icon name="down"/></button>
+<sc-if value="{{ sh.menu }}"><div class="pop" style="left: 0; width: 230px"><span class="m" style="padding: 4px 10px">מראה המסך</span><sc-for list="{{ sh.themes }}" as="t"><button class="b" aria-pressed="{{ t.on }}" onClick="{{ t.set }}">{{ t.n }}</button></sc-for><div class="ln" style="padding-top: 6px; margin-top: 6px"><button class="b" onClick="{{ sh.pwOpen }}">החלפת סיסמה</button><a class="b" href="Login.dc.html">יציאה</a></div></div></sc-if></div>
+</div>

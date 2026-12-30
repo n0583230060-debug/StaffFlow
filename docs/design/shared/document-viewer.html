@@ -1,0 +1,8 @@
+<!-- צפייה במסמך
+     זה מבנה המסך מתוך ההדמיה: סדר, טקסטים, מחלקות עיצוב. לא קוד להעתקה.
+     sc-if = מוצג בתנאי, sc-for = חוזר לכל פריט, {{x}} = ערך. העיצוב: ../styles.css -->
+<sc-if value="{{ sh.doc }}"><div class="ov" style="z-index: 11"><div class="dg" role="dialog" aria-modal="true" aria-label="{{ sh.docN }}" style="max-width: 620px">
+<div class="r sb" style="flex-wrap: nowrap"><h1>{{ sh.docN }}</h1><button class="b xx" type="button" aria-label="סגירה" title="סגירה" onClick="{{ sh.docX }}"><icon name="x"/></button></div>
+<div class="co" role="img" aria-label="תצוגה של המסמך" style="gap: 14px; align-items: center; justify-content: center; min-height: 340px; border: 1px solid var(--l2); border-radius: 12px; background: var(--bg); color: var(--mut)"><icon name="doc"/><span>{{ sh.docT }}</span></div>
+<div class="r ln" style="justify-content: flex-end"><button class="b bt bq" style="margin-inline-end: auto" onClick="{{ sh.docDel }}"><icon name="bin"/>מחיקה</button><button class="b" onClick="{{ sh.docX }}">סגירה</button><button class="b bm" onClick="{{ sh.docGet }}"><icon name="down2"/>הורדה</button></div></div></div></sc-if>
+

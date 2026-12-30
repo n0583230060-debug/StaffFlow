@@ -1,0 +1,11 @@
+<!-- ReplacementMessageDialog, הודעה למחליפה
+     זה מבנה המסך מתוך ההדמיה: סדר, טקסטים, מחלקות עיצוב. לא קוד להעתקה.
+     sc-if = מוצג בתנאי, sc-for = חוזר לכל פריט, {{x}} = ערך. העיצוב: ../styles.css -->
+<sc-if value="{{ ab.mail }}"><div class="ov" style="padding-top: 110px"><div class="dg" role="dialog" aria-modal="true" aria-label="הודעה למחליפה" style="max-width: 640px; gap: 20px">
+<div class="r" style="flex-wrap: nowrap"><div class="box r gr" style="padding: 14px 18px; color: var(--acct)"><icon name="check"/><b class="b5" style="font-size: 17px; color: var(--ink)">{{ ab.savedText }}</b></div><button class="b xx" type="button" aria-label="סגירה" title="סגירה" onClick="{{ ab.skip }}"><icon name="x"/></button></div>
+<div><h1>לשלוח הודעה ל{{ ab.rep }}?</h1><span class="m">אפשר לשנות את הנוסח לפני השליחה</span></div>
+<sc-if value="{{ ab.noMail }}"><label class="lb"><span>אין לה מייל במערכת. אפשר להוסיף כאן, והוא יישמר בכרטיס שלה</span><input class="f" data-v="mail" type="email" value="{{ ab.nmail }}" onChange="{{ ab.setNmail }}"></label></sc-if>
+<textarea class="f" aria-label="נוסח ההודעה" rows="5" value="{{ ab.msg }}" onChange="{{ ab.setMsg }}"></textarea>
+<div class="r"><button class="b bm" disabled="{{ ab.cantMail }}" onClick="{{ ab.sent }}"><icon name="mail"/>שליחה במייל</button><button class="b" onClick="{{ ab.sentWa }}">פתיחה בוואטסאפ</button><button class="b bt" onClick="{{ ab.skip }}">בלי לשלוח</button></div>
+</div></div></sc-if>
+
