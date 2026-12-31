@@ -58,13 +58,24 @@ def test_personal_fields_are_hidden(log_output: io.StringIO) -> None:
             "bank_account": "000123",
             "absence_reason": "made-up reason",
             "new_password": "made-up",
+            "first_name": "made-up",
+            "staff": {"garden_count": 2, "phone": "050-0000000"},
         },
     )
 
     [line] = lines(log_output)
     assert ID_NUMBER not in log_output.getvalue()
-    for key in ("id_number", "phone", "bank_account", "absence_reason", "new_password"):
+    assert "050-0000000" not in log_output.getvalue()
+    for key in (
+        "id_number",
+        "phone",
+        "bank_account",
+        "absence_reason",
+        "new_password",
+        "first_name",
+    ):
         assert line[key] == "***"
+    assert line["staff"] == {"garden_count": 2, "phone": "***"}
 
 
 def test_an_error_logs_its_type_and_place_but_not_its_message(log_output: io.StringIO) -> None:
@@ -114,6 +125,7 @@ def test_an_unexpected_error_is_logged_without_its_message(log_output: io.String
 
     error = next(line for line in lines(log_output) if line["message"] == "unexpected error")
     assert (error["error"], error["route"]) == ("RuntimeError", "/api/v1/test/broken/{staff_key}")
+    assert "test_logging.py" in str(error["stack"])
     request = next(line for line in lines(log_output) if line["message"] == "request")
     assert request["status"] == 500
     assert ID_NUMBER not in log_output.getvalue()

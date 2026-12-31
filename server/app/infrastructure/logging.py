@@ -1,7 +1,8 @@
 """Structured logs: one JSON object per line (10.7).
 
-Personal data is never logged. As a second guard, any field whose name looks personal is
-written as ***, and an error is logged by its type and stack, without its message.
+Personal data is never logged, and values are passed in extra= and never put into the message.
+As a second guard, any field whose name looks personal is written as ***, also inside nested
+values, and an error is logged by its type and stack, without its message.
 """
 
 import json
@@ -13,7 +14,22 @@ from datetime import datetime
 from app.application.clock import ISRAEL
 
 # a field whose name holds one of these is hidden
-SENSITIVE = ("id_number", "phone", "email", "bank", "reason", "password", "token", "address")
+SENSITIVE = (
+    "id_number",
+    "name",
+    "birth",
+    "phone",
+    "email",
+    "address",
+    "bank",
+    "account",
+    "iban",
+    "reason",
+    "note",
+    "comment",
+    "password",
+    "token",
+)
 HIDDEN = "***"
 # the fields every LogRecord has. anything else came from extra=
 # color_message: uvicorn repeats its message with terminal colors
@@ -22,6 +38,16 @@ _STANDARD = set(vars(logging.LogRecord("", 0, "", 0, "", None, None))) | {
     "taskName",
     "color_message",
 }
+
+
+def _hide(key: str, value: object) -> object:
+    if any(s in key.lower() for s in SENSITIVE):
+        return HIDDEN
+    if isinstance(value, dict):
+        return {str(k): _hide(str(k), v) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [_hide(key, v) for v in value]
+    return value
 
 
 class JsonFormatter(logging.Formatter):
@@ -35,7 +61,7 @@ class JsonFormatter(logging.Formatter):
         }
         for key, value in vars(record).items():
             if key not in _STANDARD:
-                line[key] = HIDDEN if any(s in key.lower() for s in SENSITIVE) else value
+                line[key] = _hide(key, value)
         if record.exc_info and record.exc_info[1] is not None:
             exc = record.exc_info[1]
             line["error"] = type(exc).__name__

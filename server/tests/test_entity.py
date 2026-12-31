@@ -89,3 +89,14 @@ def test_saving_over_a_newer_version_fails_with_a_conflict_code(
         flush(db)
 
     assert error.value.code == ErrorCode.CONCURRENCY_CONFLICT
+
+
+# 10.3: each test runs in a transaction that is rolled back. the two tests below run in this order
+def test_isolation_first_a_test_writes_and_commits(sample_table: None, db: Session) -> None:
+    db.add(SampleGarden(organization_id=ORG, garden_name="left behind?"))
+    flush(db)
+    db.commit()
+
+
+def test_isolation_then_the_next_test_sees_nothing_of_it(connection: Connection) -> None:
+    assert not inspect(connection).has_table("sample_garden")

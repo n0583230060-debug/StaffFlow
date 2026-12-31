@@ -51,7 +51,11 @@ def _fill_shared_fields(session: Session, *_: object) -> None:
 
 
 def flush(session: Session) -> None:
-    """Writes the changes. Someone else saved the row in the meantime: CONCURRENCY_CONFLICT."""
+    """Writes the changes. Someone else saved the row in the meantime: CONCURRENCY_CONFLICT.
+
+    Call it before every commit: a bare commit flushes too, and its conflict would answer 500.
+    On a conflict the whole unit of work is rolled back, not only the stale row.
+    """
     try:
         session.flush()
     except StaleDataError:

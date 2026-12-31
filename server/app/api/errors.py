@@ -60,14 +60,17 @@ async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
 
 async def _http_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, HTTPException)
-    return problem(exc.status_code, HTTP_CODES.get(exc.status_code, ErrorCode.HTTP_ERROR))
+    response = problem(exc.status_code, HTTP_CODES.get(exc.status_code, ErrorCode.HTTP_ERROR))
+    # keeps headers such as Allow on a 405
+    response.headers.update(exc.headers or {})
+    return response
 
 
 class CatchUnexpectedErrors:
     """Answers INTERNAL_ERROR for any error no handler took, and does not raise it again.
 
     Starlette's own fallback raises the error again after answering, and the server then prints
-    its message, which may hold personal data. Here only the error type and the route are logged.
+    its message, which may hold personal data. Here the type, stack and route are logged.
     """
 
     def __init__(self, app: ASGIApp) -> None:
@@ -88,13 +91,11 @@ class CatchUnexpectedErrors:
         try:
             await self.app(scope, receive, watch)
         except Exception as exc:
+            # the formatter writes the error type and stack, without the message
             log.error(
                 "unexpected error",
-                extra={
-                    "error": type(exc).__name__,
-                    "method": scope["method"],
-                    "route": route_of(scope),
-                },
+                exc_info=exc,
+                extra={"method": scope["method"], "route": route_of(scope)},
             )
             if not started:
                 await problem(500, ErrorCode.INTERNAL_ERROR)(scope, receive, send)

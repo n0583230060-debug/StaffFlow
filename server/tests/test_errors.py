@@ -90,6 +90,13 @@ def test_an_unknown_route_returns_the_same_structure() -> None:
     assert_problem(client().get("/api/v1/no-such-route"), 404, "NOT_FOUND")
 
 
+def test_a_wrong_method_keeps_the_allow_header() -> None:
+    response = client().post("/api/v1/health")
+
+    assert_problem(response, 405, "METHOD_NOT_ALLOWED")
+    assert "GET" in response.headers["allow"]
+
+
 def test_api_fields_are_camel_case() -> None:
     response = client().post(
         "/api/v1/test/validation", json={"gardenName": "made-up", "childCount": 12}

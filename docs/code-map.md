@@ -18,7 +18,7 @@
 | ReportBuilder | כל הדוחות | 1e-01 | |
 | SettingsListService | רשימות ההגדרות | 1b-02 | |
 | AuditLog | יומן השינויים | 1a-04 | |
-| Clock | התאריך והשעה | 1a-02 | |
+| Clock | התאריך והשעה, בשעון ישראל. בבדיקות: FixedClock | 1a-02 | `server/app/application/clock.py`, `server/app/infrastructure/clock.py`, `server/tests/support.py` |
 
 ## רכיבים בלקוח
 
@@ -81,3 +81,14 @@
 | בדיקת חיבור לשרת, זמנית עד הקוד שנוצר | 1a-01 | `client/src/core/api/health.ts` |
 | התקנת תעודות לאינטרנט מסונן ב-Docker | 1a-01 | `docker/install-certs.sh` |
 | בדיקות אוטומטיות ב-GitHub | 1a-01 | `.github/workflows/checks.yml` |
+| בדיקת השכבות (מי רשאי לייבא ממי) | 1a-02 | `server/tests/architecture/layers.py` |
+| ההגדרות, רק ממשתני סביבה | 1a-02 | `server/app/infrastructure/settings.py` |
+| מחלקת הבסיס לטבלאות (Entity) ומוסכמת השמות | 1a-02 | `server/app/infrastructure/db/base.py` |
+| פתיחת session, מילוי שדות המעקב בשמירה, flush עם CONCURRENCY_CONFLICT | 1a-02 | `server/app/infrastructure/db/session.py` |
+| מיגרציות (Alembic) | 1a-02 | `server/migrations/` |
+| מחלקת השגיאה AppError וקודי השגיאה | 1a-02 | `server/app/domain/errors.py` |
+| המטפל שמחזיר ProblemDetails | 1a-02 | `server/app/api/errors.py` |
+| ApiModel: המרה ל-camelCase ב-API | 1a-02 | `server/app/api/schemas.py` |
+| לוגים בפורמט JSON, בלי פרטים אישיים | 1a-02 | `server/app/infrastructure/logging.py` |
+| שורת לוג לכל בקשה, לפי תבנית הנתיב | 1a-02 | `server/app/api/request_log.py` |
+| בדיקות מול PostgreSQL: בסיס gan_test, טרנזקציה שמתבטלת | 1a-02 | `server/tests/conftest.py`, `server/tests/db.py` |
