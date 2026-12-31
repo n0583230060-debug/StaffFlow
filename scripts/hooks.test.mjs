@@ -25,6 +25,9 @@ before(() => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gan kit '))
   for (const p of ['scripts', '.claude', 'docs/tasks', '.gitignore']) fs.cpSync(path.join(SRC, p), path.join(dir, p), { recursive: true })
   fs.rmSync(path.join(dir, '.claude/.state'), { recursive: true, force: true })
+  // the copy starts with no task done, so the session-start test does not depend on the real progress
+  const tasks = path.join(dir, 'docs/tasks/README.md')
+  fs.writeFileSync(tasks, fs.readFileSync(tasks, 'utf8').replace(/^\| [☑◐] \|/gm, '| ☐ |'))
   git('init', '-qb', 'main'); git('config', 'user.email', 'a@b.c'); git('config', 'user.name', 'a')
   put('server/migrations/versions/001_a.py', 'x = 1\n')
   git('add', '.'); git('commit', '-qm', 'start')
