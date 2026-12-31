@@ -9,7 +9,7 @@ from datetime import datetime
 
 import pytest
 from sqlalchemy import Connection, Engine
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.application.clock import ISRAEL
 from app.infrastructure.db.session import (
@@ -57,15 +57,20 @@ def connection(engine: Engine) -> Iterator[Connection]:
 
 
 @pytest.fixture
-def open_session(connection: Connection, clock: FixedClock) -> Iterator[OpenSession]:
+def session_factory(connection: Connection, clock: FixedClock) -> sessionmaker[Session]:
+    """Takes the place of the server's own factory, inside the test's transaction."""
+    # a commit inside the test only releases a savepoint, so the rollback above still undoes it
+    return make_session_factory(connection, clock, join_transaction_mode="create_savepoint")
+
+
+@pytest.fixture
+def open_session(session_factory: sessionmaker[Session]) -> Iterator[OpenSession]:
     """Opens a session in a network, or in none. All of them share the test's transaction, so
     close or commit one before using the next."""
-    # a commit inside the test only releases a savepoint, so the rollback above still undoes it
-    factory = make_session_factory(connection, clock, join_transaction_mode="create_savepoint")
     opened: list[Session] = []
 
     def open_one(organization_id: uuid.UUID | None) -> Session:
-        session = factory()
+        session = session_factory()
         opened.append(session)
         if organization_id is not None:
             set_organization(session, organization_id)

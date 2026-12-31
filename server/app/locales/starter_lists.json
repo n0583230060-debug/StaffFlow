@@ -1,0 +1,155 @@
+{
+  "positions": [
+    {
+      "name": "אם",
+      "is_lead": true,
+      "counts_as_lead": true
+    },
+    {
+      "name": "משלימה",
+      "is_lead": false,
+      "counts_as_lead": true
+    },
+    {
+      "name": "פותחת",
+      "is_lead": false,
+      "counts_as_lead": false
+    },
+    {
+      "name": "מפעילה",
+      "is_lead": false,
+      "counts_as_lead": false
+    }
+  ],
+  "absence_reasons": [
+    {
+      "name": "מחלה",
+      "requires_detail": false,
+      "is_long_leave": false,
+      "expects_document": true
+    },
+    {
+      "name": "חופשה",
+      "requires_detail": false,
+      "is_long_leave": false,
+      "expects_document": false
+    },
+    {
+      "name": "אישי",
+      "requires_detail": false,
+      "is_long_leave": false,
+      "expects_document": false
+    },
+    {
+      "name": "חופשת לידה",
+      "requires_detail": false,
+      "is_long_leave": true,
+      "expects_document": false
+    },
+    {
+      "name": "מחלה ממושכת",
+      "requires_detail": false,
+      "is_long_leave": true,
+      "expects_document": true
+    },
+    {
+      "name": "חופשה ללא תשלום",
+      "requires_detail": false,
+      "is_long_leave": true,
+      "expects_document": false
+    },
+    {
+      "name": "אחר",
+      "requires_detail": true,
+      "is_long_leave": false,
+      "expects_document": false
+    }
+  ],
+  "document_types": [
+    {
+      "name": "צילום ת.ז",
+      "category": "staff_file",
+      "has_expiry": false,
+      "is_expected": true
+    },
+    {
+      "name": "טופס 101",
+      "category": "staff_file",
+      "has_expiry": true,
+      "is_expected": true
+    },
+    {
+      "name": "אישור ניהול חשבון",
+      "category": "staff_file",
+      "has_expiry": false,
+      "is_expected": true
+    },
+    {
+      "name": "תעודת הכשרה",
+      "category": "staff_file",
+      "has_expiry": false,
+      "is_expected": false
+    },
+    {
+      "name": "תעודת עזרה ראשונה",
+      "category": "staff_file",
+      "has_expiry": true,
+      "is_expected": false
+    },
+    {
+      "name": "אחר",
+      "category": "staff_file",
+      "has_expiry": false,
+      "is_expected": false
+    },
+    {
+      "name": "אישור מחלה",
+      "category": "absence",
+      "has_expiry": false,
+      "is_expected": false
+    },
+    {
+      "name": "טופס אחר",
+      "category": "absence",
+      "has_expiry": false,
+      "is_expected": false
+    }
+  ],
+  "shift_types": [
+    {
+      "name": "פתיחה",
+      "requires_lead": false,
+      "hours": [
+        { "weekday": 0, "start_time": "07:00", "end_time": "07:30" },
+        { "weekday": 1, "start_time": "07:00", "end_time": "07:30" },
+        { "weekday": 2, "start_time": "07:00", "end_time": "07:30" },
+        { "weekday": 3, "start_time": "07:00", "end_time": "07:30" },
+        { "weekday": 4, "start_time": "07:00", "end_time": "07:30" },
+        { "weekday": 5, "start_time": "07:00", "end_time": "07:30" }
+      ]
+    },
+    {
+      "name": "בוקר",
+      "requires_lead": true,
+      "hours": [
+        { "weekday": 0, "start_time": "07:30", "end_time": "12:30" },
+        { "weekday": 1, "start_time": "07:30", "end_time": "12:30" },
+        { "weekday": 2, "start_time": "07:30", "end_time": "12:30" },
+        { "weekday": 3, "start_time": "07:30", "end_time": "12:30" },
+        { "weekday": 4, "start_time": "07:30", "end_time": "12:30" },
+        { "weekday": 5, "start_time": "07:30", "end_time": "11:30" }
+      ]
+    },
+    {
+      "name": "צהריים",
+      "requires_lead": true,
+      "hours": [
+        { "weekday": 0, "start_time": "12:30", "end_time": "16:00" },
+        { "weekday": 1, "start_time": "12:30", "end_time": "16:00" },
+        { "weekday": 2, "start_time": "12:30", "end_time": "16:00" },
+        { "weekday": 3, "start_time": "12:30", "end_time": "16:00" },
+        { "weekday": 4, "start_time": "12:30", "end_time": "16:00" }
+      ]
+    }
+  ]
+}

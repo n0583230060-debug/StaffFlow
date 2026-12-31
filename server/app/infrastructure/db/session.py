@@ -2,6 +2,7 @@
 and every query is limited to one network (10.8)."""
 
 import uuid
+from functools import lru_cache
 
 from sqlalchemy import URL, Connection, Engine, create_engine, event
 from sqlalchemy.orm import (
@@ -16,9 +17,11 @@ from sqlalchemy.orm.session import JoinTransactionMode
 
 from app.application.clock import Clock
 from app.domain.errors import AppError, ErrorCode, ErrorKind
+from app.infrastructure.clock import SystemClock
 from app.infrastructure.db import audit
 from app.infrastructure.db.base import Entity, OfOrganization, Record
 from app.infrastructure.db.tenancy import USE_ORGANIZATION
+from app.infrastructure.settings import get_settings
 
 CLOCK = "clock"
 ACTOR = "actor_id"
@@ -28,7 +31,8 @@ _NO_ORGANIZATION = uuid.UUID(int=0)
 
 
 def make_engine(url: URL) -> Engine:
-    return create_engine(url, pool_pre_ping=True)
+    # without it, the message of a database error holds the values of the row
+    return create_engine(url, pool_pre_ping=True, hide_parameters=True)
 
 
 def make_session_factory(
@@ -38,6 +42,12 @@ def make_session_factory(
 ) -> sessionmaker[Session]:
     """Tests bind to a connection inside a transaction, and pass create_savepoint."""
     return sessionmaker(bind=bind, info={CLOCK: clock}, join_transaction_mode=join_transaction_mode)
+
+
+@lru_cache
+def get_session_factory() -> sessionmaker[Session]:
+    """One for the whole process: the server, or a command. Tests replace it."""
+    return make_session_factory(make_engine(get_settings().app_database_url()), SystemClock())
 
 
 def set_actor(session: Session, actor_id: uuid.UUID | None) -> None:

@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.infrastructure.settings import OwnerSettings, Settings
+from app.infrastructure.settings import Environment, OwnerSettings, Settings
 
 ENV = {
     "POSTGRES_DB": "gan",
@@ -42,6 +42,13 @@ def test_the_server_runs_without_the_password_of_the_table_owner(
     monkeypatch.delenv("POSTGRES_PASSWORD")
 
     assert Settings(_env_file=None).app_database_url().username == "gan_app"
+
+
+def test_an_environment_that_was_not_said_is_production(monkeypatch: pytest.MonkeyPatch) -> None:
+    set_env(monkeypatch, ENV)
+    monkeypatch.delenv("APP_ENV", raising=False)
+
+    assert Settings(_env_file=None).app_env is Environment.PRODUCTION
 
 
 @pytest.mark.parametrize("name", ["POSTGRES_USER", "APP_DB_USER", "APP_DB_PASSWORD"])

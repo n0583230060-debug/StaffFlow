@@ -4,8 +4,10 @@ from alembic import context
 from sqlalchemy import URL
 
 import app.infrastructure.db.models  # noqa: F401  every table, for autogenerate
+from app.infrastructure.clock import SystemClock
 from app.infrastructure.db.app_role import ensure_app_role
 from app.infrastructure.db.base import Base
+from app.infrastructure.db.permission_table import sync_permissions
 from app.infrastructure.db.session import make_engine
 from app.infrastructure.settings import get_owner_settings
 
@@ -28,6 +30,7 @@ def run() -> None:
                 connection, settings.app_db_user, settings.app_db_password.get_secret_value()
             )
             context.run_migrations()
+            sync_permissions(connection, SystemClock())
     engine.dispose()
 
 

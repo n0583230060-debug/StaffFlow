@@ -36,6 +36,8 @@ def test_the_server_code_keeps_the_layers() -> None:
         ("infrastructure/repo.py", "from app.api import errors\n", "app.api"),
         ("api/routes.py", "from app.worker import main\n", "app.worker"),
         ("worker/jobs.py", "from app.api.main import app\n", "app.api.main"),
+        ("cli/command.py", "from app.api.main import app\n", "app.api.main"),
+        ("application/use.py", "from app.cli import dev_data\n", "app.cli"),
     ],
 )
 def test_a_forbidden_import_fails(tmp_path: Path, file: str, text: str, imported: str) -> None:

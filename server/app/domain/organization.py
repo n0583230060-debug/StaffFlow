@@ -1,6 +1,14 @@
 """Values of a network's own details (6.1)."""
 
+import re
 from enum import StrEnum
+
+# one part of a web address. the database checks the same pattern
+SLUG = "[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?"
+
+
+def is_slug(text: str) -> bool:
+    return re.fullmatch(SLUG, text) is not None
 
 
 class OrganizationStatus(StrEnum):

@@ -1,5 +1,6 @@
 """All settings, read only from environment variables. Each variable is listed in .env.example."""
 
+from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
@@ -16,6 +17,14 @@ Filled = Annotated[str, Field(min_length=1)]
 FilledSecret = Annotated[SecretStr, Field(min_length=1)]
 
 
+class Environment(StrEnum):
+    """10.7"""
+
+    DEVELOPMENT = "development"
+    TESTING = "testing"
+    PRODUCTION = "production"
+
+
 class Settings(BaseSettings):
     """What the api and the worker get. The password of the table owner is not here (10.8)."""
 
@@ -27,6 +36,9 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
 
+    # docker-compose.yml, which is only for development, says so. whoever says nothing is in
+    # production, so a development command never runs there by mistake
+    app_env: Environment = Environment.PRODUCTION
     postgres_db: str
     app_db_user: Filled
     app_db_password: FilledSecret

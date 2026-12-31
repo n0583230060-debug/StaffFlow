@@ -4,9 +4,9 @@ import ast
 from dataclasses import dataclass
 from pathlib import Path
 
-LAYERS = ("domain", "application", "infrastructure", "api", "worker")
+LAYERS = ("domain", "application", "infrastructure", "api", "worker", "cli")
 
-# the app layers each layer may import. api and worker build the app, so they also wire
+# the app layers each layer may import. api, worker and cli build the app, so they also wire
 # in infrastructure. business logic stays in domain and application
 ALLOWED: dict[str, set[str]] = {
     "domain": {"domain"},
@@ -14,6 +14,7 @@ ALLOWED: dict[str, set[str]] = {
     "infrastructure": {"domain", "application", "infrastructure"},
     "api": {"domain", "application", "infrastructure", "api"},
     "worker": {"domain", "application", "infrastructure", "worker"},
+    "cli": {"domain", "application", "infrastructure", "cli"},
 }
 
 # outside packages a layer may not touch: no database or HTTP in domain, no SQLAlchemy or files in

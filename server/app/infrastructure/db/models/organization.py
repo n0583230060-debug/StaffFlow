@@ -3,15 +3,14 @@
 from sqlalchemy import CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.domain.organization import BrandColor, OrganizationStatus
+from app.domain.organization import SLUG, BrandColor, OrganizationStatus
 from app.infrastructure.db.base import Record, one_of
 
 
 class Organization(Record):
     __tablename__ = "organization"
     __table_args__ = (
-        # one part of a web address
-        CheckConstraint("slug ~ '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'", name="slug_format"),
+        CheckConstraint(f"slug ~ '^{SLUG}$'", name="slug_format"),
         CheckConstraint("idle_logout_minutes BETWEEN 5 AND 120", name="idle_logout_minutes_range"),
     )
 

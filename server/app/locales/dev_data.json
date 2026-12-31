@@ -1,0 +1,26 @@
+{
+  "staff": [
+    {
+      "employment_type": "permanent",
+      "first_name": "רחל",
+      "last_name": "כהן",
+      "identity_number": "000000018",
+      "phone": "050-0000001",
+      "email": "rachel@example.com",
+      "address": "הדקל 9",
+      "birth_date": "1988-05-02",
+      "start_date": "2024-09-01"
+    },
+    {
+      "employment_type": "permanent",
+      "first_name": "מרים",
+      "last_name": "אדלר",
+      "identity_number": "000000067",
+      "phone": "050-0000006",
+      "email": "miriam@example.com",
+      "address": "הדקל 6",
+      "birth_date": "1990-06-06",
+      "start_date": "2024-09-01"
+    }
+  ]
+}

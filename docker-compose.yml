@@ -3,6 +3,8 @@
 # what the server and the worker get: only the gan_app user. the password of the table owner stays
 # with db and migrate
 x-server-env: &server-env
+  # only here: a server that is not told this is in production, and refuses the development commands
+  APP_ENV: development
   DB_HOST: db
   POSTGRES_DB: ${POSTGRES_DB}
   APP_DB_USER: ${APP_DB_USER}
