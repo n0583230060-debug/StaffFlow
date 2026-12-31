@@ -70,3 +70,14 @@
 | useAuth, HasPermission | 1a-07 | |
 | קוד ה-API שנוצר מ-OpenAPI | 1a-07 | |
 | תצוגת תאריכים, ימים ושעות | 1a-03 | |
+
+## תשתית
+
+| מה | נבנה במשימה | נתיב |
+|---|---|---|
+| נתיב בדיקת השרת, GET /api/v1/health | 1a-01 | `server/app/api/main.py` |
+| שירות הרקע (עדיין בלי עבודות) | 1a-01 | `server/app/worker/main.py` |
+| הפעלת הטקסטים (i18next, he.json) | 1a-01 | `client/src/core/i18n/i18n.ts` |
+| בדיקת חיבור לשרת, זמנית עד הקוד שנוצר | 1a-01 | `client/src/core/api/health.ts` |
+| התקנת תעודות לאינטרנט מסונן ב-Docker | 1a-01 | `docker/install-certs.sh` |
+| בדיקות אוטומטיות ב-GitHub | 1a-01 | `.github/workflows/checks.yml` |
