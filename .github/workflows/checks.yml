@@ -58,6 +58,8 @@ jobs:
           POSTGRES_DB: gan
           POSTGRES_USER: gan_owner
           POSTGRES_PASSWORD: ""
+          APP_DB_USER: gan_app
+          APP_DB_PASSWORD: only-for-this-run
           DB_HOST: localhost
 
       - name: docker images build with an empty docker/certs

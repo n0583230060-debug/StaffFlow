@@ -3,12 +3,14 @@
 import pytest
 from pydantic import ValidationError
 
-from app.infrastructure.settings import Settings
+from app.infrastructure.settings import OwnerSettings, Settings
 
 ENV = {
     "POSTGRES_DB": "gan",
     "POSTGRES_USER": "gan_owner",
     "POSTGRES_PASSWORD": "made-up",
+    "APP_DB_USER": "gan_app",
+    "APP_DB_PASSWORD": "other-secret",
     "DB_HOST": "db",
     "DB_PORT": "5433",
 }
@@ -22,28 +24,54 @@ def set_env(monkeypatch: pytest.MonkeyPatch, env: dict[str, str]) -> None:
 def test_settings_are_read_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     set_env(monkeypatch, ENV)
 
-    settings = Settings(_env_file=None)
+    settings = OwnerSettings(_env_file=None)
 
     url = settings.owner_database_url()
     assert (url.host, url.port, url.database, url.username) == ("db", 5433, "gan", "gan_owner")
     assert url.password == "made-up"
     assert settings.owner_database_url("gan_test").database == "gan_test"
+    app_url = settings.app_database_url()
+    assert (app_url.username, app_url.password) == ("gan_app", "other-secret")
 
 
-def test_a_missing_setting_stops_the_server(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_server_runs_without_the_password_of_the_table_owner(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     set_env(monkeypatch, ENV)
     monkeypatch.delenv("POSTGRES_USER")
+    monkeypatch.delenv("POSTGRES_PASSWORD")
+
+    assert Settings(_env_file=None).app_database_url().username == "gan_app"
+
+
+@pytest.mark.parametrize("name", ["POSTGRES_USER", "APP_DB_USER", "APP_DB_PASSWORD"])
+def test_a_missing_setting_stops_the_migrations(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
+    set_env(monkeypatch, ENV)
+    monkeypatch.delenv(name)
+
+    with pytest.raises(ValidationError) as error:
+        OwnerSettings(_env_file=None)
+
+    # the error names the setting, and does not print the others
+    assert name.lower() in str(error.value).lower()
+    assert "other-secret" not in str(error.value)
+
+
+def test_an_empty_password_stops_the_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    set_env(monkeypatch, {**ENV, "APP_DB_PASSWORD": ""})
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
 
 
-def test_the_password_is_not_shown_when_settings_are_printed(
+def test_the_passwords_are_not_shown_when_settings_are_printed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     set_env(monkeypatch, ENV)
 
-    settings = Settings(_env_file=None)
+    settings = OwnerSettings(_env_file=None)
 
-    assert "made-up" not in repr(settings)
-    assert "made-up" not in str(settings.owner_database_url())
+    for secret in ("made-up", "other-secret"):
+        assert secret not in repr(settings)
+        assert secret not in str(settings.owner_database_url())
+        assert secret not in str(settings.app_database_url())

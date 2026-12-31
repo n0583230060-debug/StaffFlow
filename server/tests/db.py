@@ -9,17 +9,17 @@ from sqlalchemy import URL, Engine, text
 from sqlalchemy.exc import OperationalError
 
 from app.infrastructure.db.session import make_engine
-from app.infrastructure.settings import get_settings
+from app.infrastructure.settings import get_owner_settings
 
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
 
 
 def database_url(name: str) -> URL:
-    return get_settings().owner_database_url(name)
+    return get_owner_settings().owner_database_url(name)
 
 
 def database_name(suffix: str = "test") -> str:
-    return f"{get_settings().postgres_db}_{suffix}"
+    return f"{get_owner_settings().postgres_db}_{suffix}"
 
 
 def recreate_database(name: str) -> URL:

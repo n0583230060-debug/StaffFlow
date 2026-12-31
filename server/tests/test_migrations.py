@@ -6,6 +6,7 @@ import pytest
 from sqlalchemy import Engine, text
 
 from app.infrastructure.db.session import make_engine
+from app.infrastructure.settings import get_settings
 from tests.db import (
     database_name,
     downgrade,
@@ -42,7 +43,7 @@ def test_migrations_go_up_and_down_on_an_empty_database(empty_database: Engine) 
 
     migrate(url)
     assert "btree_gist" in extensions(empty_database)
-    assert head(empty_database) == ["0001"]
+    assert head(empty_database) == ["0002"]
 
     downgrade(url)
     assert "btree_gist" not in extensions(empty_database)
@@ -51,4 +52,21 @@ def test_migrations_go_up_and_down_on_an_empty_database(empty_database: Engine) 
 
     # and up again, so a downgrade leaves nothing behind that blocks the next upgrade
     migrate(url)
-    assert head(empty_database) == ["0001"]
+    assert head(empty_database) == ["0002"]
+
+
+def test_a_database_that_already_exists_gets_the_tables_and_keeps_its_data(
+    empty_database: Engine,
+) -> None:
+    url = empty_database.url
+    migrate(url, "0001")
+    with empty_database.begin() as conn:
+        conn.execute(text("CREATE TABLE kept AS SELECT 1 AS n"))
+
+    migrate(url)
+
+    assert {"kept", "staff", "audit_log"} <= public_tables(empty_database)
+    app_engine = make_engine(get_settings().app_database_url(NAME))
+    with app_engine.connect() as conn:
+        assert conn.scalar(text("SELECT count(*) FROM staff")) == 0
+    app_engine.dispose()
