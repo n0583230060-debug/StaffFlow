@@ -87,6 +87,30 @@ def test_undoing_a_delete_writes_one_row(db: Session, clock: FixedClock) -> None
     )
 
 
+def test_a_field_that_changes_together_with_a_delete_or_a_restore_is_kept(
+    db: Session, clock: FixedClock
+) -> None:
+    role = Role(name="first")
+    db.add(role)
+    flush(db)
+    role.name, role.deleted_at = "second", clock.now()
+    flush(db)
+    role.name, role.deleted_at = "third", None
+    flush(db)
+
+    _, deleted, restored = rows(db, role.id)
+    assert (deleted.action, deleted.old_values, deleted.new_values) == (
+        AuditAction.DELETE,
+        {"name": "first"},
+        {"name": "second"},
+    )
+    assert (restored.action, restored.old_values, restored.new_values) == (
+        AuditAction.RESTORE,
+        {"name": "second"},
+        {"name": "third"},
+    )
+
+
 def test_the_old_value_is_known_also_when_the_row_was_not_read_first(db: Session) -> None:
     role = Role(name="before")
     db.add(role)

@@ -20,6 +20,11 @@ def test_the_server_does_not_get_the_password_of_the_table_owner(name: str) -> N
     assert "APP_DB_PASSWORD" in service["environment"]
 
 
+def test_the_database_log_leaves_out_the_values_of_a_refused_row() -> None:
+    # 10.7: identity numbers are never logged
+    assert "log_error_verbosity=terse" in SERVICES["db"]["command"]
+
+
 @pytest.mark.parametrize("name", ["api", "worker"])
 def test_the_server_starts_only_after_the_migrations_succeeded(name: str) -> None:
     waits_for = SERVICES[name]["depends_on"]["migrate"]["condition"]

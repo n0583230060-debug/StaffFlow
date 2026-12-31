@@ -83,8 +83,9 @@ def _shown(record: Record, values: _Values) -> dict[str, Json]:
     return shown
 
 
-def _filled(values: dict[str, Json]) -> dict[str, Json]:
-    return {k: v for k, v in values.items() if v is not None}
+def _whole(shown: dict[str, Json]) -> dict[str, Json]:
+    """A whole row, without its empty fields."""
+    return {k: v for k, v in shown.items() if v is not None}
 
 
 def _row(
@@ -95,40 +96,44 @@ def _row(
     else:
         assert isinstance(record, Entity)
         organization_id = record.organization_id
-    whole = action is not AuditAction.UPDATE
     old_shown = None if old is None else _shown(record, old)
     new_shown = None if new is None else _shown(record, new)
+    if old_shown is not None and action is AuditAction.DELETE:
+        old_shown = _whole(old_shown)
+    if new_shown is not None and action in (AuditAction.CREATE, AuditAction.RESTORE):
+        new_shown = _whole(new_shown)
     return {
         "organization_id": organization_id,
         "entity_name": _table(record).name,
         "entity_id": record.id,
         "action": action,
-        "old_values": _filled(old_shown) if whole and old_shown else old_shown,
-        "new_values": _filled(new_shown) if whole and new_shown else new_shown,
+        "old_values": old_shown,
+        "new_values": new_shown,
     }
 
 
 def _change(record: Record, before: _Values) -> dict[str, object] | None:
-    """The row of an update, or None when only technical values changed."""
+    """The row of an update, or None when only technical values changed.
+
+    A delete keeps the whole row as it was, and a restore the whole row as it is now. A field that
+    changed in the same save is there with both its values.
+    """
     # an attribute that is not loaded was not changed
     after = {**before, **{k: v for k, v in inspect(record).dict.items() if k in before}}
-    if before.get("deleted_at") is None and after.get("deleted_at") is not None:
-        return _row(record, AuditAction.DELETE, before, None)
-    if before.get("deleted_at") is not None and after.get("deleted_at") is None:
-        return _row(record, AuditAction.RESTORE, None, after)
     changed = {
         c.key
         for c in _table(record).columns
         if c.info.get(AUDIT) != AUDIT_SKIPPED[AUDIT] and before.get(c.key) != after.get(c.key)
     }
-    if not changed:
-        return None
-    return _row(
-        record,
-        AuditAction.UPDATE,
-        {k: before.get(k) for k in changed},
-        {k: after.get(k) for k in changed},
-    )
+    old = {k: before[k] for k in changed} or None
+    new = {k: after[k] for k in changed} or None
+    was_deleted = before.get("deleted_at") is not None
+    is_deleted = after.get("deleted_at") is not None
+    if is_deleted and not was_deleted:
+        return _row(record, AuditAction.DELETE, before, new)
+    if was_deleted and not is_deleted:
+        return _row(record, AuditAction.RESTORE, old, after)
+    return _row(record, AuditAction.UPDATE, old, new) if changed else None
 
 
 def write(session: Session, now: datetime, user_id: uuid.UUID | None) -> None:

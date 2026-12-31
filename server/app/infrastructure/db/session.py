@@ -47,6 +47,9 @@ def set_actor(session: Session, actor_id: uuid.UUID | None) -> None:
 
 def set_organization(session: Session, organization_id: uuid.UUID) -> None:
     """Which network the session works in. Set once, and never changed after that."""
+    if session.in_nested_transaction():
+        # undoing the savepoint would undo the setting in the database, and not here
+        raise RuntimeError("set the organization before begin_nested")
     if session.info.setdefault(ORGANIZATION, organization_id) != organization_id:
         raise RuntimeError("the session already works in another organization")
     if session.in_transaction():

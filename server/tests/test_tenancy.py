@@ -1,6 +1,7 @@
 """10.8: rows of one network are never shown to another, with or without a filter in the query."""
 
 import uuid
+from pathlib import Path
 
 import pytest
 from sqlalchemy import Connection, Engine, insert, select, text, update
@@ -121,6 +122,15 @@ def test_the_network_of_a_session_is_set_once(db: Session) -> None:
         set_organization(db, ORG_B)
 
 
+def test_the_network_is_not_set_inside_a_savepoint(open_session: OpenSession) -> None:
+    with (
+        open_session(None) as session,
+        session.begin_nested(),
+        pytest.raises(RuntimeError, match="begin_nested"),
+    ):
+        set_organization(session, ORG_A)
+
+
 def test_the_setting_does_not_stay_on_the_connection(
     connection: Connection, open_session: OpenSession, staff_of_b: uuid.UUID
 ) -> None:
@@ -136,6 +146,13 @@ def test_the_server_cannot_delete_rows_or_change_the_permissions(db: Session) ->
     for statement in ("DELETE FROM staff", "UPDATE permission SET code = 'x'"):
         with pytest.raises(ProgrammingError, match="permission denied"), db.begin_nested():
             db.connection().execute(text(statement))
+
+
+def test_no_code_uses_the_bulk_functions_that_skip_the_audit_log() -> None:
+    app = Path(__file__).resolve().parents[1] / "app"
+    found = [f.name for f in app.rglob("*.py") if ".bulk_" in f.read_text(encoding="utf-8")]
+
+    assert found == []
 
 
 def test_a_statement_that_skips_the_audit_log_is_refused(db: Session) -> None:

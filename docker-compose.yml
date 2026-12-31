@@ -11,6 +11,9 @@ x-server-env: &server-env
 services:
   db:
     image: postgres:18
+    # on a refused row PostgreSQL may log its values, identity number included. terse leaves them out.
+    # the managed database in production needs the same setting
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
     env_file: .env
     ports:
       - "127.0.0.1:5432:5432"
