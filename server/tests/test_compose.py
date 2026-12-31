@@ -20,6 +20,11 @@ def test_the_server_does_not_get_the_password_of_the_table_owner(name: str) -> N
     assert "APP_DB_PASSWORD" in service["environment"]
 
 
+def test_only_the_development_compose_file_says_that_this_is_development() -> None:
+    # 1a-05: nothing to add to .env. where it is not said, the server is in production
+    assert SERVICES["api"]["environment"]["APP_ENV"] == "development"
+
+
 def test_the_database_log_leaves_out_the_values_of_a_refused_row() -> None:
     # 10.7: identity numbers are never logged
     assert "log_error_verbosity=terse" in SERVICES["db"]["command"]
