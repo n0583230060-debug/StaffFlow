@@ -1,0 +1,114 @@
+/* The design variables, copied from docs/design/styles.css (.root, .blue, .green, .wine, .dark).
+   The only place in the client with colors. The palette and the mode are set on <html>:
+   data-palette="purple|blue|green|wine", data-theme="light|dark". */
+@import '@fontsource-variable/rubik';
+
+:root {
+  --bg: #f3f2f4;
+  --card: #ffffff;
+  --soft: #f1ecf4;
+  --ink: #2a2530;
+  --mut: #615a69;
+  --l1: #e3e0e6;
+  --l2: #cdc8d2;
+  --l3: #a59dae;
+  --acc: #5b4468;
+  --acct: #5b4468;
+  --accl: #5b4468;
+  --ring: #8c6ba0;
+  --dis: #7f7787;
+  --red: #9a3b32;
+  --redb: #9a3b32;
+  --reds: #faedea;
+  --nav: #2f2936;
+  --nava: #473e51;
+  --navt: #cfc8d6;
+  /* text and marks on a filled color (accent, red, nav) are white in both modes */
+  --onacc: #ffffff;
+  --overlay: rgba(22, 18, 27, 0.58);
+  --shadow-pop: 0 10px 30px rgba(22, 18, 27, 0.18);
+  --shadow-toast: 0 10px 30px rgba(22, 18, 27, 0.35);
+  --shadow-tip: 0 4px 14px rgba(22, 18, 27, 0.3);
+  --font: 'Rubik Variable', Rubik, Arial, sans-serif;
+  color-scheme: light;
+}
+
+[data-palette='blue'] {
+  --soft: #e9eff6;
+  --acc: #2f5478;
+  --acct: #2f5478;
+  --accl: #2f5478;
+  --ring: #5b86b0;
+  --nav: #22303d;
+  --nava: #34485b;
+  --navt: #c5d0da;
+}
+
+[data-palette='green'] {
+  --soft: #e8f1ec;
+  --acc: #2f6450;
+  --acct: #2f6450;
+  --accl: #2f6450;
+  --ring: #5a9880;
+  --nav: #23332d;
+  --nava: #354c43;
+  --navt: #c6d4cd;
+}
+
+[data-palette='wine'] {
+  --soft: #f6ebee;
+  --acc: #7a3a4c;
+  --acct: #7a3a4c;
+  --accl: #7a3a4c;
+  --ring: #a8647a;
+  --nav: #35262b;
+  --nava: #50393f;
+  --navt: #d9cace;
+}
+
+[data-theme='dark'] {
+  --bg: #1b181f;
+  --card: #27232d;
+  --soft: #3a3144;
+  --ink: #f1eef4;
+  --mut: #bbb3c4;
+  --l1: #3d3745;
+  --l2: #544c5e;
+  --l3: #81788d;
+  --acc: #7d5f8f;
+  --acct: #d4c0e1;
+  --accl: #b08fc4;
+  --ring: #c7a9d8;
+  --dis: #5e5667;
+  --red: #f2a9a0;
+  --redb: #a8443a;
+  --reds: #45292a;
+  --nav: #131016;
+  --nava: #3a3144;
+  --navt: #cfc8d6;
+  color-scheme: dark;
+}
+
+[data-theme='dark'][data-palette='blue'] {
+  --soft: #26394b;
+  --acc: #3f6e9b;
+  --acct: #aecdeb;
+  --accl: #6f9fcc;
+  --nava: #26394b;
+}
+
+[data-theme='dark'][data-palette='green'] {
+  --soft: #26413a;
+  --acc: #37775f;
+  --acct: #a9d9c5;
+  --accl: #68a88f;
+  --nava: #26413a;
+}
+
+[data-theme='dark'][data-palette='wine'] {
+  --soft: #4a2f37;
+  --acc: #96495f;
+  --acct: #edb9c6;
+  --accl: #c37b90;
+  --nava: #4a2f37;
+}

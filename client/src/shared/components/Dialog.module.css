@@ -1,0 +1,80 @@
+/* .ov, .dg, .ln in docs/design/styles.css */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow-y: auto;
+  background: var(--overlay);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.modal {
+  width: 100%;
+  outline: none;
+}
+
+.dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(100dvh - 64px);
+  background: var(--card);
+  border-radius: 18px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  outline: none;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.head h1 {
+  font-size: 26px;
+}
+
+/* only the middle scrolls: the title and the buttons stay in place */
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  /* room for the focus ring of the fields inside */
+  padding: 5px;
+  margin: -5px;
+}
+
+.text {
+  font-size: 17px;
+}
+
+.foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--l1);
+  padding-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .dialog {
+    padding: 22px 18px;
+  }
+}
+
+.body.body > * {
+  flex: none;
+}

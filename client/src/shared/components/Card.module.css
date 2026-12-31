@@ -1,0 +1,137 @@
+/* .card, .box, .box.al, .ask, .tag, and the empty state, in docs/design/styles.css and the screens */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.description {
+  display: block;
+  color: var(--mut);
+}
+
+.empty {
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.emptyTitle {
+  font-weight: 500;
+}
+
+/* AlertBanner */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  min-height: 86px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--soft);
+  color: var(--acct);
+}
+
+.banner > .text {
+  flex: 1 1 170px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.bannerTitle {
+  display: block;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.error {
+  background: var(--reds);
+  color: var(--red);
+}
+
+.error .bannerTitle {
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* Tag */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.tagAlert {
+  background: var(--reds);
+  color: var(--red);
+  font-weight: 500;
+}
+
+.tagMuted {
+  background: var(--bg);
+  color: var(--mut);
+}
+
+/* Skeleton: a quiet block where a value will be */
+.skeleton {
+  display: block;
+  border-radius: 8px;
+  background: var(--l1);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 20px 16px;
+  }
+}
+
+/* .co>.lb in docs/design/styles.css: a field straight inside a card does not stretch */
+.card.card > * {
+  flex: none;
+}

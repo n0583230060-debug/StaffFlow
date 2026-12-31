@@ -1,0 +1,150 @@
+/* .sw, .seg, .tabs, .tab in docs/design/styles.css */
+
+/* Switch */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.track {
+  flex: none;
+  position: relative;
+  width: 54px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--dis);
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  inset-inline-start: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--onacc);
+}
+
+.switch[data-selected] .track {
+  background: var(--acc);
+}
+
+.switch[data-selected] .track::after {
+  inset-inline-start: 28px;
+}
+
+.switch[data-focus-visible] .track {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.switch[data-disabled] {
+  color: var(--mut);
+  cursor: not-allowed;
+}
+
+/* SegmentedControl */
+.segRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.segLabel {
+  color: var(--mut);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--l2);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.segButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  white-space: nowrap;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.segButton[data-selected] {
+  background: var(--acc);
+  color: var(--onacc);
+  font-weight: 500;
+}
+
+.segButton[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.segButton[data-disabled] {
+  color: var(--mut);
+  cursor: not-allowed;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tabList {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--l2);
+  overflow-x: auto;
+}
+
+.tab {
+  box-sizing: border-box;
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  border-bottom: 3px solid transparent;
+  color: var(--mut);
+  font-size: 17px;
+  cursor: pointer;
+  outline: none;
+}
+
+.tab[data-hovered] {
+  color: var(--ink);
+  border-color: var(--l3);
+}
+
+.tab[data-selected] {
+  border-color: var(--accl);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tab[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.panel {
+  outline: none;
+}
+
+.panel[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,101 @@
+/* .lb, .f, .err and the required star, in docs/design/styles.css */
+.field {
+  display: block;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  padding-bottom: 6px;
+  color: var(--mut);
+}
+
+.required::after {
+  content: ' *';
+  color: var(--red);
+  font-weight: 600;
+}
+
+.input {
+  height: 48px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--l3);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0 12px;
+  font-size: 16px;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.input[data-focus-visible],
+.input[data-focus-within]:has([data-focus-visible]) {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.input[data-invalid],
+.input[aria-invalid='true'],
+.field[data-invalid] .input {
+  border: 2px solid var(--red);
+}
+
+.input[data-disabled],
+.input:disabled {
+  color: var(--mut);
+  background: var(--bg);
+  cursor: not-allowed;
+}
+
+textarea.input {
+  height: auto;
+  padding: 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* a select or a date: a box with text and an icon at the end */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.trigger > .value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--mut);
+}
+
+.description {
+  display: block;
+  padding-top: 6px;
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.error {
+  display: block;
+  padding-top: 6px;
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+}

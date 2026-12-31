@@ -1,0 +1,101 @@
+/* .pop and .pop .b in docs/design/styles.css: the open list of a select, a combo box and a menu */
+.popover {
+  box-sizing: border-box;
+  min-width: var(--trigger-width);
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--l2);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: var(--shadow-pop);
+  outline: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  outline: none;
+}
+
+.option {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
+}
+
+.option[data-hovered],
+.option[data-focused] {
+  border-color: var(--accl);
+}
+
+.option[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: -1px;
+}
+
+/* the chosen one, as .b[aria-pressed=true] */
+.option[data-selected] {
+  border: 2px solid var(--accl);
+  background: var(--soft);
+  font-weight: 500;
+}
+
+.option[data-disabled] {
+  color: var(--mut);
+  cursor: not-allowed;
+}
+
+.empty {
+  padding: 10px;
+  color: var(--mut);
+}
+
+/* the box of a combo box: the text input and the arrow button inside one frame */
+.combo {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  padding-inline-start: 12px;
+}
+
+.combo > input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+}
+
+.combo:focus-within {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.arrow {
+  flex: none;
+  align-self: stretch;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 10px;
+}

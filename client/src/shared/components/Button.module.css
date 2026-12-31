@@ -1,0 +1,104 @@
+/* .b, .bm, .bt, .br, .bq, .ro, .xx in docs/design/styles.css */
+.button {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--l2);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.button[data-hovered]:not([data-disabled]):not([data-pending]) {
+  border-color: var(--accl);
+}
+
+.button[data-disabled]:not(.primary),
+.button[data-pending]:not(.primary) {
+  color: var(--mut);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.button[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.primary {
+  border-color: transparent;
+  background: var(--acc);
+  color: var(--onacc);
+  font-weight: 500;
+}
+
+.primary[data-disabled],
+.primary[data-pending] {
+  background: var(--dis);
+  cursor: not-allowed;
+}
+
+.text {
+  border-color: transparent;
+  background: transparent;
+  color: var(--acct);
+  font-weight: 500;
+  padding: 0 8px;
+}
+
+.danger {
+  border-color: transparent;
+  background: var(--redb);
+  color: var(--onacc);
+  font-weight: 500;
+}
+
+.dangerText {
+  color: var(--red);
+}
+
+/* IconButton: .ro (round, with a border) and .xx (no border) */
+.icon {
+  flex: none;
+  width: 46px;
+  padding: 0;
+}
+
+.round {
+  border-radius: 23px;
+  color: var(--acct);
+}
+
+.plain {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* on a filled background, such as the toast */
+.onFill {
+  color: var(--onacc);
+}
+
+a.button:hover {
+  color: var(--ink);
+}
+
+a.primary,
+a.primary:hover {
+  color: var(--onacc);
+}
+
+a.text,
+a.text:hover {
+  color: var(--acct);
+}
