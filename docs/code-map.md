@@ -99,16 +99,25 @@
 | הגנת RLS לטבלה חדשה: protect_table, נקראת מתוך המיגרציה | 1a-04 | `server/app/infrastructure/db/tenancy.py` |
 | יצירת המשתמש gan_app, גם בבסיס קיים | 1a-04 | `server/app/infrastructure/db/app_role.py` |
 | הרשת של הבקשה, לפי הכתובת | 1a-04 | `server/app/application/current_organization.py`, `server/app/infrastructure/db/organization_directory.py` |
+| get_session_factory: פותח ה-session האחד, לשרת ולפקודות | 1a-05 | `server/app/infrastructure/db/session.py` |
 | DbSession: ה-session של נתיב API, כבר בתוך הרשת | 1a-04 | `server/app/api/dependencies.py` |
 | ת.ז תקינה (IdentityNumber) | 1a-04 | `server/app/domain/identity_number.py` |
 | ערכים קבועים: סוג העסקה, מצב הרשת, צבע, מראה, דרך כניסה | 1a-04 | `server/app/domain/staff.py`, `organization.py`, `user.py`, `audit.py` |
 | בדיקה שלכל טבלה יש organization_id ו-RLS, ושהמיגרציות תואמות לקוד | 1a-04 | `server/tests/test_tables.py` |
+| ההרשאות וסוגי המשתמשים, המקום האחד. הלקוח מקבל אותן מ-OpenAPI (Permission) | 1a-05 | `server/app/domain/permission.py` |
+| העתקת ההרשאות לטבלה, אחרי המיגרציות. הרשאה חדשה לסוג משתמש צריכה מיגרציה שמוסיפה אותה ל-role_permission ברשתות שכבר קיימות | 1a-05 | `server/app/infrastructure/db/permission_table.py` |
+| פתיחת רשת: create_organization. הפקודה, ובשלב 2 גם המסך | 1a-05 | `server/app/application/create_organization.py`, `server/app/infrastructure/db/organization_setup.py`, `server/app/cli/create_organization.py` |
+| נתוני פיתוח: Filler.ensure מוסיף רק מה שחסר. כל משימה שמוסיפה טבלאות מוסיפה כאן נתונים | 1a-05 | `server/app/cli/dev_data.py`, `server/app/locales/dev_data.json` |
+| הרשימות המוכנות לרשת חדשה. נטענות ב-1b-02 וב-1b-04 | 1a-05 | `server/app/locales/starter_lists.json` |
+| סיסמה ראשונית (make_password) והצפנת סיסמה (Argon2Hasher) | 1a-05 | `server/app/application/passwords.py`, `server/app/infrastructure/passwords.py` |
+| בדיקת שם, טלפון, מייל ושם משתמש | 1a-05 | `server/app/domain/contact.py` |
+| סביבת הריצה (Environment, app_env). בלי הגדרה: ייצור | 1a-05 | `server/app/infrastructure/settings.py` |
 | מחלקת השגיאה AppError וקודי השגיאה | 1a-02 | `server/app/domain/errors.py` |
 | המטפל שמחזיר ProblemDetails | 1a-02 | `server/app/api/errors.py` |
 | ApiModel: המרה ל-camelCase ב-API | 1a-02 | `server/app/api/schemas.py` |
 | לוגים בפורמט JSON, בלי פרטים אישיים | 1a-02 | `server/app/infrastructure/logging.py` |
 | שורת לוג לכל בקשה, לפי תבנית הנתיב | 1a-02 | `server/app/api/request_log.py` |
-| בדיקות מול PostgreSQL: בסיס gan_test, טרנזקציה שמתבטלת. מתחברות כ-gan_app. db, open_session, make_staff | 1a-02, 1a-04 | `server/tests/conftest.py`, `server/tests/db.py`, `server/tests/support.py` |
+| בדיקות מול PostgreSQL: בסיס gan_test, טרנזקציה שמתבטלת. מתחברות כ-gan_app. db, open_session, session_factory, make_staff | 1a-02, 1a-04, 1a-05 | `server/tests/conftest.py`, `server/tests/db.py`, `server/tests/support.py` |
 | משתני העיצוב: בהיר, כהה, ארבעה צבעי רשת. גופן Rubik | 1a-03 | `client/src/core/theme/tokens.css`, `base.css` |
 | בחירת המראה (ThemeProvider, useThemeChoice) | 1a-03 | `client/src/core/theme/ThemeProvider.tsx`, `theme.ts` |
 | המעטפת של כל דף: מראה, שפת התאריכים, קישורים, הודעות | 1a-03 | `client/src/core/AppRoot.tsx` |
