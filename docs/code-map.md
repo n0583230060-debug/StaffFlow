@@ -28,7 +28,7 @@
 |---|---|---|
 | AdminShell | 1a-08 | |
 | StaffShell | 1a-08 | |
-| PageHeader | 1a-03 | |
+| PageHeader | 1a-03 | `client/src/shared/components/PageHeader.tsx` |
 | DateNavigator | 1c-04 | |
 | PeriodNavigator | 1d-01 | |
 | ShiftCard | 1c-04 | |
@@ -55,10 +55,19 @@
 | StaffStatusMenu | 1b-07 | |
 | SimpleListEditor | 1b-02 | |
 | ReportView | 1e-01 | |
-| ConfirmDialog | 1a-03 | |
-| EmptyState | 1a-03 | |
-| AlertBanner | 1a-03 | |
-| Toast | 1a-03 | |
+| ConfirmDialog | 1a-03 | `client/src/shared/components/Dialog.tsx` |
+| EmptyState | 1a-03 | `client/src/shared/components/Card.tsx` |
+| AlertBanner | 1a-03 | `client/src/shared/components/Status.tsx` |
+| Toast | 1a-03 | `client/src/shared/components/Toast.tsx` (showToast, ToastRegion) |
+| Dialog: החלון היחיד. X, ביטול, Esc, שאלה כשיש שינויים | 1a-03 | `client/src/shared/components/Dialog.tsx` |
+| Button, LinkButton, IconButton | 1a-03 | `client/src/shared/components/Button.tsx` |
+| Icon, מתוך docs/design/icons.json | 1a-03 | `client/src/shared/components/Icon.tsx`, `client/src/shared/components/icons.json` |
+| FormField (כוכבית, הסבר, שגיאה) | 1a-03 | `client/src/shared/components/FormField.tsx` |
+| TextField, Select, ComboBox, SearchField | 1a-03 | `client/src/shared/components/TextField.tsx`, `Select.tsx`, `ComboBox.tsx`, `SearchField.tsx` |
+| DateField עם לוח שנה, TimeField | 1a-03 | `client/src/shared/components/DateField.tsx`, `Calendar.tsx`, `TimeField.tsx` |
+| Switch, SegmentedControl, Tabs | 1a-03 | `client/src/shared/components/Switch.tsx`, `SegmentedControl.tsx`, `Tabs.tsx` |
+| Table, Card, Tag, Skeleton | 1a-03 | `client/src/shared/components/Table.tsx`, `Card.tsx`, `Status.tsx` |
+| FileButton (בדיקת סוג וגודל) | 1a-03 | `client/src/shared/components/FileButton.tsx` |
 | ShiftHoursTable | 1b-04 | |
 | StaffPlacementForm | 1c-03 | |
 
@@ -69,7 +78,7 @@
 | useChangeSetDraft, useUnsavedChanges | 1b-03 | |
 | useAuth, HasPermission | 1a-07 | |
 | קוד ה-API שנוצר מ-OpenAPI | 1a-07 | |
-| תצוגת תאריכים, ימים ושעות | 1a-03 | |
+| תצוגת תאריכים, ימים, שעות ומספרים | 1a-03 | `client/src/core/i18n/format.ts` |
 
 ## תשתית
 
@@ -92,3 +101,12 @@
 | לוגים בפורמט JSON, בלי פרטים אישיים | 1a-02 | `server/app/infrastructure/logging.py` |
 | שורת לוג לכל בקשה, לפי תבנית הנתיב | 1a-02 | `server/app/api/request_log.py` |
 | בדיקות מול PostgreSQL: בסיס gan_test, טרנזקציה שמתבטלת | 1a-02 | `server/tests/conftest.py`, `server/tests/db.py` |
+| משתני העיצוב: בהיר, כהה, ארבעה צבעי רשת. גופן Rubik | 1a-03 | `client/src/core/theme/tokens.css`, `base.css` |
+| בחירת המראה (ThemeProvider, useThemeChoice) | 1a-03 | `client/src/core/theme/ThemeProvider.tsx`, `theme.ts` |
+| המעטפת של כל דף: מראה, שפת התאריכים, קישורים, הודעות | 1a-03 | `client/src/core/AppRoot.tsx` |
+| כיוון הדף לפי השפה | 1a-03 | `client/src/core/i18n/i18n.ts` |
+| התאריך של היום בשעון ישראל, לתצוגה | 1a-03 | `client/src/core/i18n/today.ts` |
+| דף הרכיבים, רק בפיתוח: /dev/components | 1a-03 | `client/src/features/dev/` |
+| צילומי מסך: npm run shot -- <נתיב> <שם> | 1a-03 | `client/scripts/shot.mjs` |
+| בדיקות דפדפן עם axe ומקלדת | 1a-03 | `client/playwright.config.ts`, `client/e2e/` |
+| בדיקה שאין צבע, עברית או ימין/שמאל ברכיבים | 1a-03 | `client/src/shared/components/rules.test.ts` |

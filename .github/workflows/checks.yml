@@ -43,6 +43,10 @@ jobs:
         run: npm ci
         working-directory: client
 
+      - name: install the browser for the screen tests
+        run: npx playwright install --with-deps chromium
+        working-directory: client
+
       - name: install server packages
         run: uv sync --frozen
         working-directory: server

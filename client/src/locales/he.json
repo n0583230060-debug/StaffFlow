@@ -6,5 +6,226 @@
     "checking": "בודקים את החיבור לשרת…",
     "connected": "השרת מחובר",
     "disconnected": "אין חיבור לשרת"
+  },
+  "format": {
+    "weekday": {
+      "0": "ראשון",
+      "1": "שני",
+      "2": "שלישי",
+      "3": "רביעי",
+      "4": "חמישי",
+      "5": "שישי",
+      "6": "שבת"
+    },
+    "weekdayDate": "{{weekday}}, {{date}}",
+    "timeRange": "{{start}}-{{end}}"
+  },
+  "common": {
+    "cancel": "ביטול",
+    "close": "סגירה",
+    "save": "שמירה",
+    "loading": "טוענים…",
+    "breadcrumbs": "ניווט"
+  },
+  "field": {
+    "requiredNote": "* שדה חובה",
+    "choose": "בחירה",
+    "noOptions": "אין אפשרויות שמתאימות לחיפוש",
+    "showOptions": "הצגת האפשרויות"
+  },
+  "date": {
+    "choose": "בחירת תאריך",
+    "todayPrefix": "היום,",
+    "openCalendar": "פתיחת לוח השנה",
+    "previousMonth": "החודש הקודם",
+    "nextMonth": "החודש הבא"
+  },
+  "search": {
+    "clear": "ניקוי החיפוש"
+  },
+  "dialog": {
+    "unsavedTitle": "לסגור בלי לשמור?",
+    "unsavedText": "יש שינויים שעוד לא נשמרו.",
+    "unsavedStay": "חזרה לעריכה",
+    "unsavedLeave": "סגירה בלי שמירה"
+  },
+  "toast": {
+    "region": "הודעות"
+  },
+  "validation": {
+    "required": "צריך למלא את השדה הזה",
+    "choose": "צריך לבחור",
+    "name": "אפשר לכתוב רק אותיות, עד 50 תווים",
+    "text": "עד 100 תווים",
+    "identityNumber": "מספר תעודת הזהות לא תקין. צריך 9 ספרות",
+    "phone": "מספר הטלפון לא תקין. לדוגמה: 050-1234567",
+    "email": "כתובת המייל לא תקינה. לדוגמה: name@example.com",
+    "digits": "אפשר לכתוב רק ספרות",
+    "username": "אותיות באנגלית וספרות, בין 3 ל-30 תווים",
+    "time": "השעה לא תקינה. לדוגמה: 7:30",
+    "timeStep": "רק בקפיצות של 5 דקות",
+    "hours": "השעות לא תקינות. לדוגמה: 8:00-12:30",
+    "password": "הסיסמה צריכה להיות באורך 10 תווים לפחות",
+    "past": "התאריך צריך להיות בעבר",
+    "future": "התאריך כבר עבר",
+    "dateAfter": "התאריך צריך להיות אחרי תאריך ההתחלה",
+    "timeAfter": "שעת הסיום צריכה להיות אחרי ההתחלה",
+    "samePassword": "הסיסמאות לא זהות",
+    "range": "צריך מספר בין {{min}} ל-{{max}}",
+    "fileType": "אפשר לצרף רק {{types}}",
+    "fileSize": "הקובץ גדול מדי. עד {{mb}}MB"
+  },
+  "dev": {
+    "title": "רכיבים",
+    "description": "כל רכיב בכל מצב. הדף קיים רק בפיתוח",
+    "home": "דף הבית",
+    "mode": "מראה",
+    "light": "בהיר",
+    "dark": "כהה",
+    "palette": "צבע הרשת",
+    "palettes": {
+      "purple": "סגול",
+      "blue": "כחול",
+      "green": "ירוק",
+      "wine": "יין"
+    },
+    "sections": {
+      "buttons": "כפתורים",
+      "fields": "שדות",
+      "choices": "בחירה",
+      "dates": "תאריך ושעה",
+      "table": "טבלה",
+      "content": "תוכן והודעות",
+      "dialogs": "חלונות",
+      "files": "קבצים"
+    },
+    "states": {
+      "normal": "רגיל",
+      "disabled": "מושבת",
+      "pending": "בזמן שמירה",
+      "error": "עם שגיאה",
+      "empty": "ריק",
+      "filled": "מלא"
+    },
+    "buttons": {
+      "primary": "סימון היעדרות",
+      "secondary": "הוספת עובדת",
+      "text": "חזרה למה שהיה",
+      "danger": "הסרה",
+      "dangerText": "סיום העסקה",
+      "addShift": "+ משמרת נוספת",
+      "report": "דוח לגן"
+    },
+    "icons": {
+      "add": "הוספה",
+      "remove": "הסרה",
+      "print": "הדפסה",
+      "previous": "הקודם",
+      "next": "הבא"
+    },
+    "fields": {
+      "firstName": "שם פרטי",
+      "lastName": "שם משפחה",
+      "identityNumber": "תעודת זהות",
+      "phone": "טלפון",
+      "email": "מייל",
+      "emailHint": "לשליחת הודעות על החלפות",
+      "notes": "הערות",
+      "role": "תפקיד",
+      "garden": "גן",
+      "chooseGarden": "בחירת גן",
+      "staff": "עובדת",
+      "address": "כתובת",
+      "filledName": "רחל"
+    },
+    "roles": {
+      "mother": "אם",
+      "assistant": "משלימה",
+      "opener": "פותחת",
+      "operator": "מפעילה"
+    },
+    "gardens": {
+      "roses": "שושנים",
+      "lily": "חבצלת",
+      "narcissus": "נרקיס"
+    },
+    "dates": {
+      "birth": "תאריך לידה",
+      "start": "תחילת עבודה",
+      "from": "החל מתאריך",
+      "startTime": "שעת התחלה",
+      "endTime": "שעת סיום"
+    },
+    "choices": {
+      "active": "פעיל",
+      "sendMail": "שליחת מייל למחליפה",
+      "employment": "סוג העסקה",
+      "permanent": "קבועה",
+      "temporary": "זמנית",
+      "fixed": "גן קבוע",
+      "mixed": "גן אחר בכל יום",
+      "view": "תצוגה",
+      "cards": "כרטיסים",
+      "table": "טבלה",
+      "tabs": "לשוניות הגן",
+      "day": "יום",
+      "week": "שבוע",
+      "details": "פרטים",
+      "dayText": "המשמרות של היום",
+      "weekText": "המשמרות של השבוע",
+      "detailsText": "הגפן 4 · 28 ילדים"
+    },
+    "table": {
+      "label": "רשימת עובדות",
+      "name": "שם",
+      "identityNumber": "ת.ז",
+      "role": "תפקיד",
+      "employment": "סוג העסקה",
+      "status": "סטטוס"
+    },
+    "people": {
+      "rachel": "רחל כהן",
+      "hana": "חנה וייס",
+      "esther": "אסתר גל",
+      "miriam": "מרים אדלר",
+      "shulamit": "שולמית רוט"
+    },
+    "status": {
+      "active": "פעילה",
+      "leave": "בחופשה ממושכת",
+      "inactive": "לא פעילה",
+      "noReplacement": "אין מחליפה"
+    },
+    "content": {
+      "cardTitle": "פרטים",
+      "cardDescription": "לא חובה. אפשר לשבץ גם אחר כך",
+      "allStaffed": "כל המשמרות מאוישות",
+      "missing": "חסרה עובדת",
+      "missingWhere": "גן נרקיס, בוקר",
+      "chooseReplacement": "בחירת מחליפה",
+      "emptyTitle": "אין עובדת שמתאימה לסינון",
+      "clearFilter": "ניקוי הסינון",
+      "search": "חיפוש",
+      "searchPlaceholder": "שם או תעודת זהות",
+      "topSearch": "חיפוש גן או עובדת"
+    },
+    "dialogs": {
+      "open": "החלפת סיסמה",
+      "current": "הסיסמה הנוכחית",
+      "newPassword": "סיסמה חדשה, לפחות 10 תווים",
+      "again": "שוב הסיסמה החדשה",
+      "openConfirm": "הסרה מהמשמרת",
+      "confirmTitle": "להסיר את רחל כהן מהמשמרת?",
+      "confirmText": "היא תוסר רק מהיום הזה. השיבוץ הקבוע לא ישתנה.",
+      "confirmYes": "הסרה",
+      "removed": "רחל כהן הוסרה מהמשמרת",
+      "showToast": "הצגת הודעה",
+      "toast": "השיבוץ נשמר",
+      "saved": "הסיסמה הוחלפה"
+    },
+    "files": {
+      "upload": "העלאה",
+      "chosen": "נבחר הקובץ {{name}}"
+    }
   }
 }

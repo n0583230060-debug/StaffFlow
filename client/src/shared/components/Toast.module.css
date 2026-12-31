@@ -1,0 +1,58 @@
+/* .toast in docs/design/styles.css */
+.region {
+  position: fixed;
+  z-index: 20;
+  top: 14px;
+  inset-inline: 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(680px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  outline: none;
+}
+
+.toast {
+  box-sizing: border-box;
+  box-shadow: var(--shadow-toast);
+  animation: appear 0.18s ease-out;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: var(--acc);
+  color: var(--onacc);
+  outline: none;
+}
+
+.toast[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.content {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.message {
+  display: block;
+  font-weight: 500;
+  font-size: 18px;
+  padding: 6px 0;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

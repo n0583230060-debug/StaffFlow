@@ -1,0 +1,107 @@
+/* .dte in docs/design/styles.css: a calendar icon and the date as text, inside a field box */
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.box[data-focus-within] {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.calButton {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  margin-inline-start: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.calButton[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.segments {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  direction: ltr;
+  justify-content: flex-end;
+}
+
+[dir='ltr'] .segments {
+  justify-content: flex-start;
+}
+
+/* empty and not in use: the segments stay for the keyboard, the text "choose a date" is shown */
+.hidden {
+  opacity: 0;
+}
+
+.segment {
+  padding: 0 1px;
+  border-radius: 4px;
+  color: var(--ink);
+  outline: none;
+}
+
+.segment[data-placeholder] {
+  color: var(--mut);
+}
+
+.segment[data-type='literal'] {
+  padding: 0;
+}
+
+.segment[data-focused] {
+  background: var(--acc);
+  color: var(--onacc);
+}
+
+.overlay {
+  position: absolute;
+  inset-inline-start: 44px;
+  inset-inline-end: 12px;
+  pointer-events: none;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prefix {
+  flex: none;
+  color: var(--ink);
+  /* "היום," and the date read as one text, with one space and not the gap of the box */
+  margin-inline-end: -4px;
+}
+
+.dialog {
+  outline: none;
+}
+
+/* TimeField: the segments are the box itself, and hours read left to right as 7:30 */
+.time {
+  direction: ltr;
+  gap: 0;
+  justify-content: flex-end;
+}
+
+[dir='ltr'] .time {
+  justify-content: flex-start;
+}

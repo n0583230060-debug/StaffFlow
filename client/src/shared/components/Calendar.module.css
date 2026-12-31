@@ -1,0 +1,78 @@
+/* The calendar of a date field. Built from .pop, .dayb and .b in docs/design/styles.css */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  outline: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.header h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+
+.grid th {
+  font-weight: 500;
+  color: var(--mut);
+  font-size: 15px;
+  padding: 0 0 4px;
+}
+
+.cell {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
+}
+
+.cell[data-hovered] {
+  border-color: var(--accl);
+}
+
+.cell[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* today, as .dayb.now */
+.cell[data-today] {
+  border-color: var(--ring);
+}
+
+/* the chosen day, as .dayb[aria-pressed=true] */
+.cell[data-selected] {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--onacc);
+  font-weight: 600;
+}
+
+.cell[data-outside-month] {
+  display: none;
+}
+
+.cell[data-disabled],
+.cell[data-unavailable] {
+  color: var(--dis);
+  cursor: not-allowed;
+}

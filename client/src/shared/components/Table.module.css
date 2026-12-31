@@ -1,0 +1,50 @@
+/* .tw, .t in docs/design/styles.css */
+.wrap {
+  overflow-x: auto;
+}
+
+.wrap:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table th {
+  text-align: start;
+  font-weight: 500;
+  color: var(--mut);
+  padding: 12px;
+  border-bottom: 1px solid var(--l2);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--l1);
+  vertical-align: middle;
+  text-align: start;
+}
+
+.table tbody th {
+  border-bottom-color: var(--l1);
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+/* a row that opens something: .t tr.go:hover */
+.table tbody tr[data-go]:hover td {
+  background: var(--bg);
+}
+
+.table a {
+  white-space: nowrap;
+  font-weight: 500;
+}

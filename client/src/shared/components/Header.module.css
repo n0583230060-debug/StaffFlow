@@ -1,0 +1,115 @@
+/* The page header (header.r.sb.g16 in the screens), the search box of the top bar, and the file button */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titles h1 {
+  margin-top: 2px;
+}
+
+.description {
+  color: var(--mut);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumb:not(:last-child)::after {
+  content: '›';
+  padding-inline-start: 6px;
+  color: var(--mut);
+}
+
+.crumb a {
+  color: var(--acct);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.crumb a[data-hovered] {
+  color: var(--ink);
+}
+
+.crumb a[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* SearchField */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--mut);
+}
+
+.search > input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.search > input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search:focus-within {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* the box of the top bar: lower, with a lighter border */
+.bar {
+  height: 44px;
+  border: 1px solid var(--l2);
+  border-radius: 10px;
+  background: transparent;
+}
+
+.searchRoot[data-empty] .clear {
+  display: none;
+}
+
+.clear {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-inline-end: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mut);
+  cursor: pointer;
+}
+
+.clear[data-focus-visible] {
+  outline: 3px solid var(--ring);
+  outline-offset: -2px;
+}
