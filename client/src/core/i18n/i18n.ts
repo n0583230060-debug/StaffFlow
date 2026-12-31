@@ -16,4 +16,11 @@ void i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 })
 
+const LOCALES: Record<string, string> = { he: 'he-IL' }
+
+/** The full locale of the chosen language, for dates, numbers and calendars. */
+export function appLocale(): string {
+  return LOCALES[i18n.language] ?? i18n.language
+}
+
 export default i18n

@@ -113,10 +113,3 @@
   outline: 3px solid var(--ring);
   outline-offset: -2px;
 }
-
-/* FileButton */
-.file {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-}

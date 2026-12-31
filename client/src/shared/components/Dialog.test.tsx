@@ -60,3 +60,12 @@ test('with unsaved changes, "סגירה בלי שמירה" closes the window', a
   await user.click(await screen.findByRole('button', { name: 'סגירה בלי שמירה' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 })
+
+test('Esc while the question is open closes only the question, and the window stays', async () => {
+  const user = await openIt(true)
+  await user.keyboard('{Escape}')
+  await screen.findByRole('alertdialog', { name: 'לסגור בלי לשמור?' })
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
+  expect(screen.getByRole('dialog', { name: 'window' })).toBeInTheDocument()
+})

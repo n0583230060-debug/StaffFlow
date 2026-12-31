@@ -8,7 +8,7 @@
 |---|---|---|---|
 | ☑ | [1a-01](1a-01-repo-docker-checks.md) | מאגר, Docker ובדיקות אוטומטיות | `/build-step 1a-01` |
 | ☑ | [1a-02](1a-02-server-base.md) | בסיס השרת: שכבות, שגיאות ובסיס נתונים | `/build-step 1a-02` |
-| ◐ | [1a-03](1a-03-client-base.md) | בסיס המסכים: עיצוב, טקסטים ורכיבים משותפים | `/build-step 1a-03` |
+| ☑ | [1a-03](1a-03-client-base.md) | בסיס המסכים: עיצוב, טקסטים ורכיבים משותפים | `/build-step 1a-03` |
 | ☐ | [1a-04](1a-04-tables-tenancy-audit.md) | טבלאות הבסיס, הפרדה בין רשתות ויומן | `/build-step 1a-04` |
 | ☐ | [1a-05](1a-05-create-organization.md) | פקודה לפתיחת רשת ונתוני פיתוח | `/build-step 1a-05` |
 | ☐ | [1a-06](1a-06-auth-server.md) | התחברות: צד השרת | `/build-step 1a-06` |

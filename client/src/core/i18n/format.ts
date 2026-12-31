@@ -1,12 +1,6 @@
 // The only place that turns dates, hours and numbers into text on the screen (spec 10.5).
 // Dates come as 'YYYY-MM-DD' and hours as 'HH:MM' or 'HH:MM:SS', the way the server sends them.
-import i18n from './i18n'
-
-const LOCALES: Record<string, string> = { he: 'he-IL' }
-
-function locale(): string {
-  return LOCALES[i18n.language] ?? i18n.language
-}
+import i18n, { appLocale } from './i18n'
 
 /** Noon UTC of the date, so the browser's time zone never moves it to another day. */
 function toUtc(isoDate: string): Date {
@@ -15,7 +9,9 @@ function toUtc(isoDate: string): Date {
 }
 
 function dateText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
-  return new Intl.DateTimeFormat(locale(), { ...options, timeZone: 'UTC' }).format(toUtc(isoDate))
+  return new Intl.DateTimeFormat(appLocale(), { ...options, timeZone: 'UTC' }).format(
+    toUtc(isoDate),
+  )
 }
 
 /** 13.1.2027 */
@@ -53,5 +49,5 @@ export function formatTimeRange(start: string, end: string): string {
 }
 
 export function formatNumber(value: number): string {
-  return new Intl.NumberFormat(locale(), { maximumFractionDigits: 2 }).format(value)
+  return new Intl.NumberFormat(appLocale(), { maximumFractionDigits: 2 }).format(value)
 }

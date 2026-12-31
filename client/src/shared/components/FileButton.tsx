@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FileTrigger } from 'react-aria-components'
 import { Button, type ButtonVariant } from './Button'
 import fieldStyles from './Field.module.css'
-import styles from './Header.module.css'
+import styles from './FileButton.module.css'
 import type { IconName } from './Icon'
 
 interface FileButtonProps {

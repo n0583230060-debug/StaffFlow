@@ -38,47 +38,50 @@ export function Dialog({
   const requestClose = () => (isDirty ? setAsking(true) : onClose())
 
   return (
-    <ModalOverlay
-      className={styles.overlay}
-      isOpen={isOpen}
-      onOpenChange={(open) => !open && requestClose()}
-      isKeyboardDismissDisabled={asking}
-    >
-      <Modal className={styles.modal} style={{ maxWidth }}>
-        <AriaDialog className={styles.dialog} role={role}>
-          <div className={styles.head}>
-            <Heading slot="title">{title}</Heading>
-            <IconButton icon="x" label={t('common.close')} onPress={requestClose} />
-          </div>
-          <div className={styles.body}>{children}</div>
-          {(cancelLabel !== false || actions) && (
-            <div className={styles.foot}>
-              {cancelLabel !== false && (
-                <Button variant="text" onPress={requestClose}>
-                  {cancelLabel ?? t('common.cancel')}
-                </Button>
-              )}
-              {actions}
+    <>
+      <ModalOverlay
+        className={styles.overlay}
+        isOpen={isOpen}
+        onOpenChange={(open) => !open && requestClose()}
+        isKeyboardDismissDisabled={asking}
+      >
+        <Modal className={styles.modal} style={{ maxWidth }}>
+          <AriaDialog className={styles.dialog} role={role}>
+            <div className={styles.head}>
+              <Heading slot="title">{title}</Heading>
+              <IconButton icon="x" label={t('common.close')} onPress={requestClose} />
             </div>
-          )}
-          {isDirty && (
-            <ConfirmDialog
-              isOpen={asking}
-              title={t('dialog.unsavedTitle')}
-              cancelLabel={t('dialog.unsavedStay')}
-              confirmLabel={t('dialog.unsavedLeave')}
-              onCancel={() => setAsking(false)}
-              onConfirm={() => {
-                setAsking(false)
-                onClose()
-              }}
-            >
-              {t('dialog.unsavedText')}
-            </ConfirmDialog>
-          )}
-        </AriaDialog>
-      </Modal>
-    </ModalOverlay>
+            <div className={styles.body}>{children}</div>
+            {(cancelLabel !== false || actions) && (
+              <div className={styles.foot}>
+                {cancelLabel !== false && (
+                  <Button variant="text" onPress={requestClose}>
+                    {cancelLabel ?? t('common.cancel')}
+                  </Button>
+                )}
+                {actions}
+              </div>
+            )}
+          </AriaDialog>
+        </Modal>
+      </ModalOverlay>
+      {/* a sibling, not inside the window: Esc closes only the question */}
+      {isDirty && (
+        <ConfirmDialog
+          isOpen={asking}
+          title={t('dialog.unsavedTitle')}
+          cancelLabel={t('dialog.unsavedStay')}
+          confirmLabel={t('dialog.unsavedLeave')}
+          onCancel={() => setAsking(false)}
+          onConfirm={() => {
+            setAsking(false)
+            onClose()
+          }}
+        >
+          {t('dialog.unsavedText')}
+        </ConfirmDialog>
+      )}
+    </>
   )
 }
 
