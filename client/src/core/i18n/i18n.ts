@@ -8,6 +8,4 @@ void i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 })
 
-document.title = i18n.t('app.title')
-
 export default i18n

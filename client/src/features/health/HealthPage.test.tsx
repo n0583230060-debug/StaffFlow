@@ -26,3 +26,18 @@ test('shows that there is no connection when the server does not answer', async 
   renderPage()
   expect(await screen.findByText('אין חיבור לשרת')).toBeInTheDocument()
 })
+
+test('shows that there is no connection when the server stops answering after it answered', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json({ status: 'ok' }))
+  fetch.mockRejectedValue(new TypeError('network'))
+  vi.stubGlobal('fetch', fetch)
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={client}>
+      <HealthPage />
+    </QueryClientProvider>,
+  )
+  expect(await screen.findByText('השרת מחובר')).toBeInTheDocument()
+  await client.refetchQueries({ queryKey: ['health'] })
+  expect(await screen.findByText('אין חיבור לשרת')).toBeInTheDocument()
+})
