@@ -116,5 +116,5 @@
 | התאריך של היום בשעון ישראל, לתצוגה | 1a-03 | `client/src/core/i18n/today.ts` |
 | דף הרכיבים, רק בפיתוח: /dev/components | 1a-03 | `client/src/features/dev/` |
 | צילומי מסך: npm run shot -- <נתיב> <שם> | 1a-03 | `client/scripts/shot.mjs` |
-| בדיקות דפדפן עם axe ומקלדת | 1a-03 | `client/playwright.config.ts`, `client/e2e/` |
+| בדיקות דפדפן עם axe ומקלדת. מפעילות שרת מסכים משלהן, פורט 5183 | 1a-03, 1a-04 | `client/playwright.config.ts`, `client/e2e/` |
 | בדיקה שאין צבע, עברית או ימין/שמאל ברכיבים | 1a-03 | `client/src/shared/components/rules.test.ts` |

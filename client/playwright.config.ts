@@ -1,15 +1,18 @@
 // Browser tests (spec 10.6: Playwright with axe). Run by: npm run e2e, or node scripts/check.mjs --all.
-// The development server starts by itself, or the one already running on 5173 is used.
+// The tests start a development server of their own, on another port, and close it at the end.
+// The one in Docker (5173) is not used, so the result does not depend on what is running.
 // When the Playwright browser cannot be downloaded: PW_CHANNEL=msedge or PW_CHANNEL=chrome.
 import { defineConfig, devices } from '@playwright/test'
 
-const url = process.env.E2E_URL ?? 'http://localhost:5173'
+const port = 5183
+const url = `http://localhost:${port}`
 
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
-  // the development server of Vite gets stuck when many pages load it at once
-  workers: process.env.CI ? 2 : 4,
+  // one at a time on the computer: when several browsers load pages at once, every local connection
+  // there freezes for about 10 seconds, whatever the server is
+  workers: process.env.CI ? 2 : 1,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
@@ -30,9 +33,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
+    command: `npm run dev -- --port ${port}`,
     url,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 })
