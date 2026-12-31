@@ -6,14 +6,15 @@ from collections.abc import Iterator
 import pytest
 from fastapi import APIRouter
 from fastapi.testclient import TestClient
-from sqlalchemy import Connection, select
+from sqlalchemy import select
+from sqlalchemy.orm import Session, sessionmaker
 
-from app.api.dependencies import DbSession, get_session_factory
+from app.api.dependencies import DbSession
 from app.api.main import create_app
 from app.infrastructure.db.models import Organization, Staff
-from app.infrastructure.db.session import flush, make_session_factory
+from app.infrastructure.db.session import flush, get_session_factory
 from tests.conftest import OpenSession
-from tests.support import ORG_A, ORG_B, FixedClock, make_organization, make_staff
+from tests.support import ORG_A, ORG_B, make_organization, make_staff
 
 router = APIRouter(prefix="/api/v1/test")
 
@@ -28,11 +29,10 @@ def network(session: DbSession) -> dict[str, list[str]]:
 
 
 @pytest.fixture
-def client(connection: Connection, clock: FixedClock) -> Iterator[TestClient]:
+def client(session_factory: sessionmaker[Session]) -> Iterator[TestClient]:
     app = create_app()
     app.include_router(router)
-    factory = make_session_factory(connection, clock, join_transaction_mode="create_savepoint")
-    app.dependency_overrides[get_session_factory] = lambda: factory
+    app.dependency_overrides[get_session_factory] = lambda: session_factory
     with TestClient(app) as client:
         yield client
 

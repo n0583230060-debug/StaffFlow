@@ -42,6 +42,17 @@ def test_a_number_that_was_added_by_mistake_and_deleted_can_be_added_again(
     flush(db)
 
 
+def test_a_database_error_does_not_show_the_values_that_were_sent(db: Session) -> None:
+    # 10.7: a command prints the message of an error that it did not expect
+    db.add(make_staff("000000018", phone="050-0000001"))
+    flush(db)
+    db.add(make_staff("000000018", phone="050-0000001"))
+    with pytest.raises(IntegrityError) as error:
+        flush(db)
+
+    assert "050-0000001" not in str(error.value)
+
+
 def test_the_same_number_can_work_in_two_networks(db: Session, open_session: OpenSession) -> None:
     db.add(make_staff("000000018"))
     flush(db)
