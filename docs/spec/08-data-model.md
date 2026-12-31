@@ -4,7 +4,7 @@
 
 כל מידע נשמר במקום אחד בלבד. מה שאפשר לחשב (אם הגן, יום חופשי, סטטוס עובדת, מערכת יומית, סיכומי שעות) מחושב ולא נשמר.
 
-**שדות שיש בכל טבלת נתונים:** Id, OrganizationId, CreatedAt, CreatedBy, UpdatedAt, UpdatedBy, DeletedAt? (מחיקה רכה; ריק = לא נמחק), Version (למניעת דריסה כשעורכים במקביל). הטבלאות Organization ו-Permission הן כלליות, ואין בהן OrganizationId.
+**שדות שיש בכל טבלת נתונים:** Id, OrganizationId, CreatedAt, CreatedBy, UpdatedAt, UpdatedBy, DeletedAt? (מחיקה רכה; ריק = לא נמחק), Version (למניעת דריסה כשעורכים במקביל). הטבלאות Organization ו-Permission הן כלליות, ואין בהן OrganizationId. ב-AuditLog יש רק Id ו-OrganizationId מתוך השדות האלה: שורת יומן לא משתנה ולא נמחקת, ובסיס הנתונים חוסם את זה.
 
 **שמות:** הטבלאות והשדות כתובים כאן כמו DateFrom. במסד הנתונים וב-Python הם נכתבים date_from, וב-API dateFrom. ההמרה נעשית במקום אחד.
 
@@ -12,7 +12,7 @@
 
 | טבלה | שדות | הערות |
 |---|---|---|
-| Organization | Name, Slug, LogoKey?, Address?, Phone?, Email?, RegistrationNumber?, BrandColor, IdleLogoutMinutes, TimeZone, DefaultLanguage, Status (פעילה / מוקפאת / הסתיימה) | פרטי הרשת. בשלב 1 שורה אחת, שנוצרת בפקודה (סעיף 10.8). Slug הוא החלק בכתובת האתר שמזהה את הרשת |
+| Organization | Name, Slug, LogoKey?, Address?, Phone?, Email?, RegistrationNumber?, BrandColor, IdleLogoutMinutes, TimeZone, DefaultLanguage, Status (פעילה / מוקפאת / הסתיימה) | פרטי הרשת. בשלב 1 שורה אחת, שנוצרת בפקודה (סעיף 10.8). Slug הוא החלק בכתובת האתר שמזהה את הרשת: תת-הדומיין, למשל reshet ב-reshet.site.co.il |
 | User | StaffId?, DisplayName?, Username?, PasswordHash?, Email?, MustChangePassword, IsActive, LastLoginAt, FailedAttempts, LockedUntil, PreferredLanguage, Theme (בהיר / כהה / לפי המכשיר) | שם משתמש, סיסמה, מייל ו-IsActive הם רק לכניסת מנהל. השם והת.ז של עובדת נמצאים רק ב-Staff, והכניסה שלה תלויה בסטטוס המחושב |
 | Role | Name | מנהל, עובדת, גישה לתיק עובדת |
 | Permission | Code, Description | למשל schedule.edit |
@@ -63,7 +63,7 @@
 | ScheduleException | Date, GardenShiftId, StaffId, Action (Add / Remove / ChangeHours), PositionId?, StartTime?, EndTime?, AbsenceId?, Note?, ChangeSetId | AbsenceId מקשר מחליפה להיעדרות |
 | ChangeSet | Source (UI / AI / Import / Request), Scope (OneTime / Permanent), EffectiveFrom, EffectiveTo?, Description, Status (Committed / Pending / Rejected / Cancelled), Payload (JSON), RelatedAbsenceId?, DecidedBy?, DecidedAt?, DecisionNote?, DecisionSeenAt? | מקבץ את כל השינויים שנשמרו יחד. בקשה של עובדת היא סט שינויים במצב Pending, והוא לא משפיע על המערכת. DecisionSeenAt ריק = ההודעה עוד מוצגת לעובדת |
 | OutgoingMessage | StaffId, ChangeSetId, Channel (Email / WhatsApp), Recipient, Body, Status (Queued / Sent / Failed / Opened), Attempts, SentAt? | הודעה למחליפה. שירות רקע שולח את המיילים מכאן ומנסה שוב אם נכשל. Opened = נפתח בוואטסאפ, בלי לדעת אם נשלח |
-| AuditLog | EntityName, EntityId, Action, OldValues (JSON), NewValues (JSON), UserId, Timestamp, ChangeSetId? | נכתב אוטומטית בכל שמירה, וגם בצפייה במסמך או בפרטי בנק. ת.ז ומספר חשבון נשמרים בו מוסתרים |
+| AuditLog | EntityName, EntityId, Action, OldValues (JSON), NewValues (JSON), UserId, Timestamp, ChangeSetId? | נכתב אוטומטית בכל שמירה, וגם בצפייה במסמך או בפרטי בנק. ת.ז ומספר חשבון נשמרים בו מוסתרים. לא נרשמות פעולות טכניות של כניסה: טוקנים, FailedAttempts, LockedUntil ו-LastLoginAt. שינוי או איפוס סיסמה, השבתה והפעלה של משתמש ושינוי הרשאות כן נרשמים, בלי הערך של הסיסמה |
 
 ### 6.5 אילוצים במסד הנתונים
 
@@ -72,7 +72,7 @@
 - תקופות העסקה של אותה עובדת לא חופפות. לכל עובדת יש לכל היותר חשבון בנק אחד.
 - לכל היעדרות יש לכל היותר בקשה אחת במצב Pending.
 - לכל תאריך יש לכל היותר יום מיוחד (סגור או מקוצר) אחד לכל הגנים, ולכל היותר אחד לכל גן.
-- ייחודיות תמיד בתוך הארגון: ת.ז, שם משתמש, שם גן ושם סוג משמרת. בת.ז האינדקס חל גם על עובדות לא פעילות.
+- ייחודיות תמיד בתוך הארגון: ת.ז, שם משתמש, שם גן ושם סוג משמרת. בת.ז האינדקס חל גם על עובדות לא פעילות, אבל לא על עובדת שנמחקה (DeletedAt): עובדת שנוספה בטעות ונמחקה, אפשר להוסיף שוב את אותה ת.ז.
 - אינדקסים על: StaffAssignment (StaffId, Weekday), StaffAssignment (GardenShiftId, Weekday), ScheduleException (Date), Absence (StaffId, DateFrom, DateTo), ChangeSet (Status), Document (StaffId), Document (AbsenceId). כולם מתחילים ב-OrganizationId.
 - חפיפת תקופות נחסמת גם במסד הנתונים עצמו, ב-exclusion constraints של PostgreSQL, שחלים רק על שורות שלא נמחקו. חפיפת שעות נבדקת בשכבת הלוגיקה (סעיף 5.6), בתוך אותה טרנזקציה של השמירה.
 

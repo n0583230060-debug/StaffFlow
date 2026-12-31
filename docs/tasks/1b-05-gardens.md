@@ -28,6 +28,7 @@
 - [ ] סגירת גן בתאריך, במקום מחיקה.
 - [ ] הפעולות OpenGardenShift, CloseGardenShift ו-SetGardenShiftHours.
 - [ ] "אם הגן" ו"מצב היום" יחוברו ב-1c-03 וב-1c-09. עד אז לא מציגים להם מקום ריק.
+- [ ] הקישור (foreign key) מ-`user_garden_scope.garden_id` לטבלת Garden. העמודה כבר קיימת מ-1a-04. משתמשים ב-`tenant_fk`.
 
 ## תנאי סיום
 
