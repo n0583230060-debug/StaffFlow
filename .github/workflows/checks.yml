@@ -49,6 +49,12 @@ jobs:
 
       - name: all checks
         run: node scripts/check.mjs --all
+        env:
+          # the throwaway database above. it trusts every connection, so the password stays empty
+          POSTGRES_DB: gan
+          POSTGRES_USER: gan_owner
+          POSTGRES_PASSWORD: ""
+          DB_HOST: localhost
 
       - name: docker images build with an empty docker/certs
         run: |
