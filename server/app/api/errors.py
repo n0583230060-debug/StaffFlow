@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.api.request_log import route_of
 from app.api.schemas import FieldError, ProblemDetails
 from app.domain.errors import AppError, ErrorCode, ErrorKind, ErrorParam
 
@@ -87,10 +88,13 @@ class CatchUnexpectedErrors:
         try:
             await self.app(scope, receive, watch)
         except Exception as exc:
-            route = str(getattr(scope.get("route"), "path", "unknown"))
             log.error(
                 "unexpected error",
-                extra={"error": type(exc).__name__, "method": scope["method"], "route": route},
+                extra={
+                    "error": type(exc).__name__,
+                    "method": scope["method"],
+                    "route": route_of(scope),
+                },
             )
             if not started:
                 await problem(500, ErrorCode.INTERNAL_ERROR)(scope, receive, send)

@@ -4,11 +4,13 @@ import logging
 import signal
 import threading
 
+from app.infrastructure.logging import configure_logging
+
 log = logging.getLogger("worker")
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    configure_logging()
     stop = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
     signal.signal(signal.SIGINT, lambda *_: stop.set())
