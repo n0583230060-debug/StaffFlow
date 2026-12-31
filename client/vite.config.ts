@@ -12,7 +12,10 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     watch: polling ? { usePolling: true, interval: 300 } : undefined,
-    proxy: { '/api': process.env.API_URL ?? 'http://localhost:8000' },
+    // keeps the address the user typed: the server finds the network by it
+    proxy: {
+      '/api': { target: process.env.API_URL ?? 'http://localhost:8000', changeOrigin: false },
+    },
   },
   test: {
     environment: 'jsdom',

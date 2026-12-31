@@ -17,7 +17,7 @@
 | ImportService | ייבוא מאקסל | 1b-10 | |
 | ReportBuilder | כל הדוחות | 1e-01 | |
 | SettingsListService | רשימות ההגדרות | 1b-02 | |
-| AuditLog | יומן השינויים | 1a-04 | |
+| AuditLog | יומן השינויים. נכתב לבד בכל שמירה, אף קוד אחר לא כותב אליו. עמודה סודית מסומנת AUDIT_HIDDEN, טכנית AUDIT_SKIPPED | 1a-04 | `server/app/infrastructure/db/audit.py` |
 | Clock | התאריך והשעה, בשעון ישראל. בבדיקות: FixedClock | 1a-02 | `server/app/application/clock.py`, `server/app/infrastructure/clock.py`, `server/tests/support.py` |
 
 ## רכיבים בלקוח
@@ -91,16 +91,24 @@
 | התקנת תעודות לאינטרנט מסונן ב-Docker | 1a-01 | `docker/install-certs.sh` |
 | בדיקות אוטומטיות ב-GitHub | 1a-01 | `.github/workflows/checks.yml` |
 | בדיקת השכבות (מי רשאי לייבא ממי) | 1a-02 | `server/tests/architecture/layers.py` |
-| ההגדרות, רק ממשתני סביבה | 1a-02 | `server/app/infrastructure/settings.py` |
-| מחלקת הבסיס לטבלאות (Entity) ומוסכמת השמות | 1a-02 | `server/app/infrastructure/db/base.py` |
-| פתיחת session, מילוי שדות המעקב בשמירה, flush עם CONCURRENCY_CONFLICT | 1a-02 | `server/app/infrastructure/db/session.py` |
+| ההגדרות, רק ממשתני סביבה. Settings לשרת, OwnerSettings רק למיגרציות ולבדיקות | 1a-02, 1a-04 | `server/app/infrastructure/settings.py` |
+| מחלקת הבסיס לטבלאות (Entity), מוסכמת השמות, ו-tenant_key, tenant_fk, unique_in_organization, one_of | 1a-02, 1a-04 | `server/app/infrastructure/db/base.py` |
+| פתיחת session, מילוי שדות המעקב בשמירה, המסנן הגלובלי לפי רשת, set_organization, check_version, flush עם CONCURRENCY_CONFLICT | 1a-02, 1a-04 | `server/app/infrastructure/db/session.py` |
 | מיגרציות (Alembic) | 1a-02 | `server/migrations/` |
+| כל הטבלאות. מודול חדש מוסיפים ל-`__init__.py` | 1a-04 | `server/app/infrastructure/db/models/` |
+| הגנת RLS לטבלה חדשה: protect_table, נקראת מתוך המיגרציה | 1a-04 | `server/app/infrastructure/db/tenancy.py` |
+| יצירת המשתמש gan_app, גם בבסיס קיים | 1a-04 | `server/app/infrastructure/db/app_role.py` |
+| הרשת של הבקשה, לפי הכתובת | 1a-04 | `server/app/application/current_organization.py`, `server/app/infrastructure/db/organization_directory.py` |
+| DbSession: ה-session של נתיב API, כבר בתוך הרשת | 1a-04 | `server/app/api/dependencies.py` |
+| ת.ז תקינה (IdentityNumber) | 1a-04 | `server/app/domain/identity_number.py` |
+| ערכים קבועים: סוג העסקה, מצב הרשת, צבע, מראה, דרך כניסה | 1a-04 | `server/app/domain/staff.py`, `organization.py`, `user.py`, `audit.py` |
+| בדיקה שלכל טבלה יש organization_id ו-RLS, ושהמיגרציות תואמות לקוד | 1a-04 | `server/tests/test_tables.py` |
 | מחלקת השגיאה AppError וקודי השגיאה | 1a-02 | `server/app/domain/errors.py` |
 | המטפל שמחזיר ProblemDetails | 1a-02 | `server/app/api/errors.py` |
 | ApiModel: המרה ל-camelCase ב-API | 1a-02 | `server/app/api/schemas.py` |
 | לוגים בפורמט JSON, בלי פרטים אישיים | 1a-02 | `server/app/infrastructure/logging.py` |
 | שורת לוג לכל בקשה, לפי תבנית הנתיב | 1a-02 | `server/app/api/request_log.py` |
-| בדיקות מול PostgreSQL: בסיס gan_test, טרנזקציה שמתבטלת | 1a-02 | `server/tests/conftest.py`, `server/tests/db.py` |
+| בדיקות מול PostgreSQL: בסיס gan_test, טרנזקציה שמתבטלת. מתחברות כ-gan_app. db, open_session, make_staff | 1a-02, 1a-04 | `server/tests/conftest.py`, `server/tests/db.py`, `server/tests/support.py` |
 | משתני העיצוב: בהיר, כהה, ארבעה צבעי רשת. גופן Rubik | 1a-03 | `client/src/core/theme/tokens.css`, `base.css` |
 | בחירת המראה (ThemeProvider, useThemeChoice) | 1a-03 | `client/src/core/theme/ThemeProvider.tsx`, `theme.ts` |
 | המעטפת של כל דף: מראה, שפת התאריכים, קישורים, הודעות | 1a-03 | `client/src/core/AppRoot.tsx` |
