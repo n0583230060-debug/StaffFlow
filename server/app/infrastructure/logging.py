@@ -13,8 +13,10 @@ from datetime import datetime
 
 from app.application.clock import ISRAEL
 
-# a field whose name holds one of these is hidden
+# a field whose name holds one of these, in any case, is hidden. identity covers
+# identity_number and identityNumber (6.3, Staff)
 SENSITIVE = (
+    "identity",
     "id_number",
     "name",
     "birth",

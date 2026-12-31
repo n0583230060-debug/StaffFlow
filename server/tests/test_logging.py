@@ -78,6 +78,18 @@ def test_personal_fields_are_hidden(log_output: io.StringIO) -> None:
     assert line["staff"] == {"garden_count": 2, "phone": "***"}
 
 
+def test_the_identity_number_is_hidden_in_snake_and_camel_case(log_output: io.StringIO) -> None:
+    # 6.3: the Staff field is IdentityNumber
+    logging.getLogger("test").info(
+        "saved", extra={"identity_number": ID_NUMBER, "staff": {"identityNumber": ID_NUMBER}}
+    )
+
+    [line] = lines(log_output)
+    assert line["identity_number"] == "***"
+    assert line["staff"] == {"identityNumber": "***"}
+    assert ID_NUMBER not in log_output.getvalue()
+
+
 def test_an_error_logs_its_type_and_place_but_not_its_message(log_output: io.StringIO) -> None:
     try:
         raise ValueError(f"bad id {ID_NUMBER}")
