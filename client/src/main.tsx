@@ -14,6 +14,7 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
   ? [
       {
         path: 'dev/components',
+        HydrateFallback: () => null,
         lazy: async () => ({
           Component: (await import('./features/dev/ComponentsPage')).ComponentsPage,
         }),
